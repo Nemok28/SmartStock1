@@ -1,9 +1,13 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type { SmartStockDB } from '../src/types.ts';
 import { createSeedData } from './seed.ts';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+// Vercel serverless deployments have a read-only project root; use /tmp there.
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'smartstock-data')
+  : path.resolve(process.cwd(), 'data');
 const DB_PATH = path.join(DATA_DIR, 'smartstock.json');
 
 let lockChain: Promise<unknown> = Promise.resolve();
