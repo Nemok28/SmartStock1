@@ -1,0 +1,6 @@
+{
+  "name": "SmartStock",
+  "description": "Multi-business pre-order marketplace and demand-based inventory management platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

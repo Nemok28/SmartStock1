@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStock — Customer Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="198dd9f8ec6a3467===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#A16207',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#EFEEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#FFB68E',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#9B4500',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Spline Sans"', 'sans-serif'],
+        'headline': ['"Spline Sans"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@600;700&amp;family=Outfit:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-xl py-md flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-lg">
+          <a href="#discover" class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-full bg-light-primary flex items-center justify-center text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">inventory_2</span>
+            </div>
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">SmartStock</span>
+          </a>
+          <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-light-primary">location_on</span>
+            <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Cedar Park • 5 km</span>
+            <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </button>
+        </div>
+
+        <!-- Searchbar -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="event.preventDefault();" class="flex items-center gap-sm flex-1 max-w-md px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input id="desktop-search" type="search" aria-label="Search local sellers and products" placeholder="Search sourdough, pantry jars, gift hampers..." oninput="filterDesktop()" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
+        </form>
+
+        <nav aria-label="Customer links" class="flex items-center gap-md">
+          <div class="inline-flex items-center p-xs rounded-full bg-light-surface-container border border-light-outline-variant" role="group" aria-label="Fulfillment method">
+            <button type="button" id="d-pickup" onclick="setDesktopFulfillment(&#39;pickup&#39;)" class="px-md py-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm" aria-pressed="true">Pickup</button>
+            <button type="button" id="d-delivery" onclick="setDesktopFulfillment(&#39;delivery&#39;)" class="px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-md" aria-pressed="false">Delivery</button>
+          </div>
+          <a href="#orders" class="inline-flex items-center gap-xs px-md py-sm rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+            <span data-design-text-token="label-md">My Orders</span>
+          </a>
+          <a href="#account" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">AL</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-xl py-xl flex flex-col gap-xl">
+
+      <!-- Hero & Filter Controls -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-lg pb-lg border-b border-light-outline-variant">
+        <div class="flex flex-col gap-xs max-w-xl">
+          <h1 class="font-headline text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Order ahead from local makers</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">Reserve freshly prepared goods with clear cut-off times, live capacity slots, and reliable pickup windows.</p>
+        </div>
+
+        <!-- Target Date Strip -->
+        <div class="flex items-center gap-sm">
+          <button type="button" onclick="selectDate(this)" class="d-date-btn flex flex-col items-start px-lg py-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-left hover:border-light-primary">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Today, Dec 3</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Ready Stock</span>
+          </button>
+          <button type="button" onclick="selectDate(this)" class="d-date-btn flex flex-col items-start px-lg py-sm rounded-md bg-light-secondary-container border border-light-secondary text-left">
+            <span class="font-label text-label-md text-light-on-secondary-container" data-design-text-token="label-md">Sat, Dec 5</span>
+            <span class="font-body text-label-sm text-light-on-secondary-container" data-design-text-token="label-sm">14 sellers open</span>
+          </button>
+          <button type="button" onclick="selectDate(this)" class="d-date-btn flex flex-col items-start px-lg py-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-left hover:border-light-primary">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Sun, Dec 6</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">9 sellers open</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Order Type Chips -->
+      <section aria-label="Order type filters" class="flex items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-sm">
+          <button type="button" data-filter="all" onclick="setDesktopFilter(&#39;all&#39;, this)" aria-pressed="true" class="d-chip px-lg py-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap">All Offers</button>
+          <button type="button" data-filter="pre-order" onclick="setDesktopFilter(&#39;pre-order&#39;, this)" aria-pressed="false" class="d-chip px-lg py-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Pre-Order</button>
+          <button type="button" data-filter="ready-stock" onclick="setDesktopFilter(&#39;ready-stock&#39;, this)" aria-pressed="false" class="d-chip px-lg py-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Ready Stock</button>
+          <button type="button" data-filter="made-to-order" onclick="setDesktopFilter(&#39;made-to-order&#39;, this)" aria-pressed="false" class="d-chip px-lg py-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Made-to-Order</button>
+          <button type="button" data-filter="custom" onclick="setDesktopFilter(&#39;custom&#39;, this)" aria-pressed="false" class="d-chip px-lg py-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Custom Request</button>
+        </div>
+        <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" id="results-count" data-design-text-token="label-md">Showing 3 verified makers</span>
+      </section>
+
+      <!-- Verified Local Makers 3-Column Grid -->
+      <section aria-labelledby="makers-grid-title" class="flex flex-col gap-md">
+        <h2 id="makers-grid-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Verified local makers</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+
+          <!-- Card 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-types="pre-order ready-stock" data-search="hearth crumb bakery sourdough croissants" class="d-card flex flex-col justify-between gap-md p-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(27,28,25,0.04)] h-full">
+            <div class="flex flex-col gap-md">
+              <div class="relative overflow-hidden rounded-md aspect-[16/9] bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrie_UyL_Ci-b4vNgUTEukTyc70_mf_yWWB-sOqWnrgH9kjxS7vzykPeJq5YLpxMCuN7cXPT0VCRKlkZGBVtLy-lebt_ZxxAuaR8zsK09IGW3cluRj5CD6Cuwy6HaYB1CxR6w6cf8u_zG0uadhPIpyEuZsRQEs0FlIJ4yKcMOaGhdGpDtL3EzZ2vVk0kx7O8sg6rp1EZJNjMoUERLjudwXf29TO4dUecR0US2St0b7hihLLC0U-54klOrSuNoQ" alt="Hearth and Crumb Bakery sourdough and croissants" class="w-full h-full object-cover" data-stitch-original-src="f53039cd717c4bf7===../../images/seller_hearth_crumb.jpg">
+                <span class="absolute top-sm left-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+                  Verified
+                </span>
+                <span class="absolute top-sm right-sm inline-flex items-center px-sm py-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums">5 slots left</span>
+              </div>
+              <header class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Hearth &amp; Crumb Bakery</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sourdough, Viennoiserie • 0.8 km</p>
+                </div>
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-md whitespace-nowrap">Pre-Order</span>
+              </header>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-sm border-t border-light-surface-container">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Cut-off Fri 18:00</span>
+              <button type="button" class="px-lg py-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md whitespace-nowrap">Reserve Sat</button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-types="ready-stock pre-order" data-search="kaya kitchen pantry jars granola jams" class="d-card flex flex-col justify-between gap-md p-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(27,28,25,0.04)] h-full">
+            <div class="flex flex-col gap-md">
+              <div class="relative overflow-hidden rounded-md aspect-[16/9] bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAF0IO7-MYvDB2VIhgzcu47e_9AuOWna-X8RLYPBRhTaXc3kInvRMXvlctwbggf5OUQoQW4GRIFudqCntMN7NCZ8JSb4fslkhp5z9T96DBgNuw4pxGvOqB144PFy5V0x-ZsfLUi5_Lwh6VejPKo3-ZK84WyY4xIMxl4zLtqUTIYlXVayaSrp8bV_Tt7r3hmqE8R7NQEIhryccxdYQBVtFZVC_BbxD6kdc4tLf5AM1xni24OUw8DT_4Ani6Lvtur" alt="Kaya Kitchen pantry jars and granola" class="w-full h-full object-cover" data-stitch-original-src="ca276d4ba3931787===../../images/seller_kaya_kitchen.jpg">
+                <span class="absolute top-sm left-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+                  Verified
+                </span>
+                <span class="absolute top-sm right-sm inline-flex items-center px-sm py-xs rounded-full bg-light-surface-container-lowest text-light-secondary font-label text-label-md tabular-nums">12 jars ready</span>
+              </div>
+              <header class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kaya Kitchen</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Small-Batch Pantry &amp; Jams • 1.4 km</p>
+                </div>
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md whitespace-nowrap">Ready Stock</span>
+              </header>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-sm border-t border-light-surface-container">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Pickup today 14:00</span>
+              <button type="button" class="px-lg py-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">View Menu</button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-types="made-to-order custom" data-search="linen loom studio gifts hamper ceramic custom" class="d-card flex flex-col justify-between gap-md p-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(27,28,25,0.04)] h-full">
+            <div class="flex flex-col gap-md">
+              <div class="relative overflow-hidden rounded-md aspect-[16/9] bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSJuLcp7xDkq6HPyrsohwzyju783UZ1Hgm9dphybjIQO3IIkJiadOl5l91iaRBAY-1E7zZptB8y0cjFHIoHgBuAn87gxnbBnrtLLQ1tGodcxGNEVtjIAofNPWgsLROgXNj-nLCJvViQzriZFKq3Vs3o-3CQsGnTVBODanZBk5QGJtbPoNtXOXJWr65hP_W-VYF4JW3pVbHcFpVJLCVxj5KIpAcNSH_PJU2iM2iw6nrK2DoGa-1v0YMdTDJ" alt="Linen and Loom Studio gift hamper" class="w-full h-full object-cover" data-stitch-original-src="f73f4cd0d54d49e4===../../images/seller_linen_loom.jpg">
+                <span class="absolute top-sm left-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+                  Verified
+                </span>
+                <span class="absolute top-sm right-sm inline-flex items-center px-sm py-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums">48h lead time</span>
+              </div>
+              <header class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Linen &amp; Loom Studio</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Custom Gift Hampers • 2.1 km</p>
+                </div>
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md whitespace-nowrap">Made-to-Order</span>
+              </header>
+            </div>
+            <div class="flex items-center justify-between gap-sm pt-sm border-t border-light-surface-container">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Custom enquiries open</span>
+              <button type="button" class="px-lg py-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap">Request Quote</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Weekend Pre-Order Drops -->
+      <section aria-labelledby="weekend-drops" class="flex flex-col gap-md">
+        <div class="flex items-baseline justify-between">
+          <h2 id="weekend-drops" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Weekend pre-order drops</h2>
+          <span class="font-label text-label-md text-light-on-surface-variant">Sat, Dec 5 • Pickup &amp; Delivery</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <a href="#product-rye" class="flex items-center gap-md p-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(27,28,25,0.04)] hover:border-light-primary transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5WzWR6eq1S8kcQHKzV4E-nTaanUGPMaZ5Q3TRMpDn4107IqfPwEa0GMCKYiHU-UOpkksa8VuHLx_QHXQbiOq03olviv_Y5_5kbpxCkR0JIBcvYKpUuTw5MNUpr-s82b0daO0ODQDAhhw1c_FByn7FmQ5OFvJWI72O_V7FBerUEok2_utXXuOs5KDe8N1gutC8bpZapbC4h338r7DyjNy6S85tGpistUwq6Plp0kx-52IJfo6ca8Ot3_sH" alt="Country Rye Loaf" class="w-24 h-24 rounded-md object-cover shrink-0 bg-light-surface-container" data-stitch-original-src="1bb3db94ffe02cc1===../../images/product_rye_loaf.jpg">
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-headline text-title-lg text-light-on-surface truncate">Country Rye Loaf (850g)</h3>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">$9.50</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">Hearth &amp; Crumb Bakery • Max 2 per order</p>
+              <div class="flex items-center justify-between gap-sm pt-xs">
+                <span class="font-label text-label-md text-light-primary tabular-nums">Pre-Order • 4 slots left</span>
+                <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums">Sat 09:00–12:00</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#product-granola" class="flex items-center gap-md p-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(27,28,25,0.04)] hover:border-light-primary transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAF0IO7-MYvDB2VIhgzcu47e_9AuOWna-X8RLYPBRhTaXc3kInvRMXvlctwbggf5OUQoQW4GRIFudqCntMN7NCZ8JSb4fslkhp5z9T96DBgNuw4pxGvOqB144PFy5V0x-ZsfLUi5_Lwh6VejPKo3-ZK84WyY4xIMxl4zLtqUTIYlXVayaSrp8bV_Tt7r3hmqE8R7NQEIhryccxdYQBVtFZVC_BbxD6kdc4tLf5AM1xni24OUw8DT_4Ani6Lvtur" alt="Spiced Granola &amp; Kaya Jar Duo" class="w-24 h-24 rounded-md object-cover shrink-0 bg-light-surface-container" data-stitch-original-src="ca276d4ba3931787===../../images/seller_kaya_kitchen.jpg">
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-headline text-title-lg text-light-on-surface truncate">Spiced Granola &amp; Kaya Duo</h3>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">$18.00</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">Kaya Kitchen • Ready Stock</p>
+              <div class="flex items-center justify-between gap-sm pt-xs">
+                <span class="font-label text-label-md text-light-secondary tabular-nums">12 jars in stock</span>
+                <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums">Today 14:00–18:00</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let dFilter = 'all';
+    function setDesktopFilter(filter, btn) {
+      dFilter = filter;
+      document.querySelectorAll('.d-chip').forEach((c) => {
+        const active = c === btn;
+        c.setAttribute('aria-pressed', active ? 'true' : 'false');
+        c.className = active
+          ? 'd-chip px-lg py-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap'
+          : 'd-chip px-lg py-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap';
+      });
+      filterDesktop();
+    }
+    function setDesktopFulfillment(mode) {
+      const p = document.getElementById('d-pickup');
+      const d = document.getElementById('d-delivery');
+      p.className = mode === 'pickup' ? 'px-md py-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm' : 'px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-md';
+      d.className = mode === 'delivery' ? 'px-md py-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm' : 'px-md py-xs rounded-full text-light-on-surface-variant font-label text-label-md';
+    }
+    function selectDate(btn) {
+      document.querySelectorAll('.d-date-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-light-secondary-container', active);
+        b.classList.toggle('border-light-secondary', active);
+        b.classList.toggle('bg-light-surface-container-lowest', !active);
+        b.classList.toggle('border-light-outline-variant', !active);
+      });
+    }
+    function filterDesktop() {
+      const q = (document.getElementById('desktop-search').value || '').trim().toLowerCase();
+      let count = 0;
+      document.querySelectorAll('.d-card').forEach((card) => {
+        const types = card.getAttribute('data-types') || '';
+        const text = card.getAttribute('data-search') || '';
+        const show = (dFilter === 'all' || types.includes(dFilter)) && (!q || text.includes(q));
+        card.classList.toggle('hidden', !show);
+        if (show) count++;
+      });
+      document.getElementById('results-count').textContent = 'Showing ' + count + ' verified maker' + (count === 1 ? '' : 's');
+    }
+  </script>
+
+
+</body></html>

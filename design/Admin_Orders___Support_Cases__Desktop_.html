@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStock — Admin Orders &amp; Support Cases</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="198dd9f8ec6a3467===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#A16207',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#EFEEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#FFB68E',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#9B4500',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Spline Sans"', 'sans-serif'],
+        'headline': ['"Spline Sans"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@600;700&amp;family=Outfit:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Shared Admin Sidebar -->
+    <aside class="w-64 shrink-0 bg-light-surface-container-low border-r border-light-outline-variant p-lg flex flex-col justify-between min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-sm">
+          <div class="w-9 h-9 rounded-full bg-light-secondary flex items-center justify-center text-light-on-secondary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">admin_panel_settings</span>
+          </div>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface">SmartStock Ops</div>
+            <div class="font-label text-label-sm text-light-on-surface-variant">Platform Admin</div>
+          </div>
+        </div>
+
+        <nav aria-label="Admin console" class="flex flex-col gap-xs">
+          <a href="#applications" class="flex items-center justify-between px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px]">fact_check</span>Business Applications</span>
+            <span class="px-sm py-xs rounded-full bg-light-surface-container-high text-light-on-surface text-label-sm tabular-nums">6</span>
+          </a>
+          <a href="#businesses" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]">storefront</span>
+            <span>Verified Businesses</span>
+          </a>
+          <a href="#orders" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+            <span>Orders &amp; Exceptions</span>
+          </a>
+          <a href="#payments" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]">payments</span>
+            <span>Payments &amp; Refunds</span>
+          </a>
+          <a href="#complaints" class="flex items-center justify-between px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px]">support_agent</span>Complaints</span>
+            <span class="px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#audit" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]">policy</span>
+            <span>Audit Logs</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="font-label text-label-sm text-light-on-surface-variant">
+        Refund overrides and suspensions require a recorded reason.
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface border-b border-light-outline-variant px-xl py-md flex items-center justify-between gap-md">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Orders, Refunds &amp; Support Cases</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Investigate payment exceptions, escalations, and customer disputes</p>
+        </div>
+        <input type="search" aria-label="Search orders or cases" placeholder="Search #ORD, #CASE, or seller..." class="w-72 px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md">
+      </header>
+
+      <main class="flex-1 p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start max-w-[1200px]">
+
+        <!-- Left: Support & Exception Queue -->
+        <section class="lg:col-span-7 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div class="p-lg border-b border-light-surface-container flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface">Open Support Cases (3)</h2>
+            <span class="font-label text-label-md text-light-on-surface-variant">FR-ADM-04</span>
+          </div>
+          <div class="divide-y divide-light-surface-container">
+            <div class="p-lg bg-light-surface-variant/40 flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <span class="font-mono text-mono-md tabular-nums">#CASE-109</span>
+                  <span class="px-sm py-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Refund Escalated</span>
+                </div>
+                <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">Dec 3, 08:40</span>
+              </div>
+              <div class="font-headline text-title-md text-light-on-surface">Missing item in #ORD-4790 — Hearth &amp; Crumb</div>
+              <div class="font-body text-body-md text-light-on-surface-variant">Customer reports 1 loaf missing at pickup. Seller confirmed inventory count mismatch.</div>
+            </div>
+
+            <div class="p-lg flex flex-col gap-xs hover:bg-light-surface-container-low">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <span class="font-mono text-mono-md tabular-nums">#CASE-108</span>
+                  <span class="px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">In Progress</span>
+                </div>
+                <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">Dec 2, 17:15</span>
+              </div>
+              <div class="font-headline text-title-md text-light-on-surface">Pending payment reconciliation — #ORD-4810</div>
+              <div class="font-body text-body-md text-light-on-surface-variant">Provider callback delayed; verifying authoritative payment status before release.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Case Investigation & Refund Action -->
+        <aside class="lg:col-span-5 p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-md">
+          <div class="flex items-center justify-between pb-md border-b border-light-surface-container">
+            <h2 class="font-headline text-title-lg text-light-on-surface">#CASE-109 Resolution</h2>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">$9.50</span>
+          </div>
+
+          <div class="flex flex-col gap-xs text-body-md text-light-on-surface-variant">
+            <div class="flex justify-between"><span>Order Reference</span><span class="font-mono text-light-on-surface">#ORD-4790</span></div>
+            <div class="flex justify-between"><span>Order State</span><span class="text-light-on-surface">Fulfilled</span></div>
+            <div class="flex justify-between"><span>Payment State</span><span class="text-light-secondary">Paid ($19.00)</span></div>
+            <div class="flex justify-between"><span>Assigned Owner</span><span class="text-light-on-surface">R. Chen (Finance)</span></div>
+          </div>
+
+          <label class="flex flex-col gap-xs pt-sm border-t border-light-surface-container">
+            <span class="font-label text-label-md text-light-on-surface">Audit Reason (Required)</span>
+            <input type="text" value="Confirmed missing item on pickup handover" class="rounded-md border-light-outline-variant bg-light-surface font-body text-body-md">
+          </label>
+
+          <button type="button" onclick="this.textContent=&#39;Partial Refund ($9.50) Recorded&#39;; this.className=&#39;w-full py-sm px-lg rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md&#39;;" class="w-full py-sm px-lg rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">
+            Approve Partial Refund ($9.50)
+          </button>
+        </aside>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

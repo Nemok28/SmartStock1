@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStock — My Orders &amp; Tracking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="198dd9f8ec6a3467===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#A16207',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#EFEEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#FFB68E',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#9B4500',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Spline Sans"', 'sans-serif'],
+        'headline': ['"Spline Sans"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@600;700&amp;family=Outfit:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Customer Top Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-xl py-md flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-lg">
+          <a href="#discover" class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-full bg-light-primary flex items-center justify-center text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">inventory_2</span>
+            </div>
+            <span class="font-headline text-title-lg text-light-on-surface">SmartStock</span>
+          </a>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px] text-light-primary">location_on</span>
+            <span>Cedar Park • 5 km</span>
+          </span>
+        </div>
+
+        <nav aria-label="Customer links" class="flex items-center gap-md">
+          <a href="#discover" class="inline-flex items-center gap-xs px-md py-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]">explore</span>
+            <span>Discover</span>
+          </a>
+          <a href="#orders" aria-current="page" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+            <span>My Orders</span>
+          </a>
+          <a href="#account" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">AL</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-xl py-xl flex flex-col gap-xl">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-md pb-lg border-b border-light-outline-variant">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">My Orders</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Track live preparation status, payment state, and pickup or delivery windows</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button type="button" onclick="filterOrders(&#39;active&#39;, this)" class="ord-tab px-lg py-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Active (2)</button>
+          <button type="button" onclick="filterOrders(&#39;history&#39;, this)" class="ord-tab px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Past Orders (4)</button>
+        </div>
+      </div>
+
+      <!-- Active Orders -->
+      <section id="active-orders" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+        <div class="lg:col-span-7 flex flex-col gap-md">
+
+          <!-- Order 1: Preparing -->
+          <article class="p-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(27,28,25,0.04)] flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-md">
+              <div>
+                <div class="flex items-center gap-sm">
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">#ORD-4821</span>
+                  <span class="px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Preparing</span>
+                  <span class="px-sm py-xs rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm">Payment: Paid</span>
+                </div>
+                <h2 class="font-headline text-title-lg text-light-on-surface mt-xs">Hearth &amp; Crumb Bakery</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">2 × Country Rye Loaf (850g) • Pickup Sat, Dec 5 (09:00–12:00)</p>
+              </div>
+              <span class="font-mono text-title-md text-light-on-surface tabular-nums">$19.00</span>
+            </div>
+
+            <!-- Lifecycle Stepper -->
+            <div class="grid grid-cols-4 gap-xs pt-sm border-t border-light-surface-container">
+              <div class="flex flex-col gap-xs">
+                <div class="h-1.5 rounded-full bg-light-secondary"></div>
+                <span class="font-label text-label-sm text-light-secondary">Submitted</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="h-1.5 rounded-full bg-light-secondary"></div>
+                <span class="font-label text-label-sm text-light-secondary">Accepted</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="h-1.5 rounded-full bg-light-primary"></div>
+                <span class="font-label text-label-sm text-light-primary">Preparing</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="h-1.5 rounded-full bg-light-surface-container-high"></div>
+                <span class="font-label text-label-sm text-light-outline">Ready</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Free cancellation window closed (cut-off passed)</span>
+              <button type="button" class="px-md py-xs rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-light-primary">Contact Seller</button>
+            </div>
+          </article>
+
+          <!-- Order 2: Seller Requested Change (FR-ORD-04) -->
+          <article class="p-lg rounded-lg bg-light-surface-container-lowest border border-light-primary shadow-[0_2px_8px_rgba(27,28,25,0.04)] flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-md">
+              <div>
+                <div class="flex items-center gap-sm">
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">#ORD-4826</span>
+                  <span class="px-sm py-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Change Requested</span>
+                  <span class="px-sm py-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Pay at Pickup</span>
+                </div>
+                <h2 class="font-headline text-title-lg text-light-on-surface mt-xs">Linen &amp; Loom Studio</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">1 × Custom Gift Hamper • Made-to-Order</p>
+              </div>
+              <span class="font-mono text-title-md text-light-on-surface tabular-nums">$46.00</span>
+            </div>
+
+            <div class="p-md rounded-md bg-light-surface-variant/60 text-light-on-surface text-body-md">
+              <span class="font-label text-label-md text-light-primary">Seller proposal:</span> Pickup window shifted from Sat 14:00 to Sun 10:00–13:00 due to ceramic firing schedule.
+            </div>
+
+            <div class="flex items-center justify-end gap-sm">
+              <button type="button" class="px-md py-sm rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Cancel Order</button>
+              <button type="button" onclick="this.textContent=&#39;Change Approved&#39;; this.className=&#39;px-lg py-sm rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md&#39;;" class="px-lg py-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Approve New Window</button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Order Detail & Support Summary -->
+        <aside class="lg:col-span-5 p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-md">
+          <h2 class="font-headline text-title-lg text-light-on-surface">Order #ORD-4821 Receipt</h2>
+          <div class="flex flex-col gap-xs text-body-md text-light-on-surface-variant pb-md border-b border-light-surface-container">
+            <div class="flex justify-between"><span>Seller</span><span class="text-light-on-surface font-medium">Hearth &amp; Crumb Bakery</span></div>
+            <div class="flex justify-between"><span>Pickup Address</span><span class="text-light-on-surface">412 Oak Ave, Cedar Park</span></div>
+            <div class="flex justify-between"><span>Order Status</span><span class="text-light-secondary font-medium">Preparing</span></div>
+            <div class="flex justify-between"><span>Payment Status</span><span class="text-light-secondary font-medium">Paid (Card •••• 4242)</span></div>
+          </div>
+          <div class="flex justify-between font-headline text-title-md text-light-on-surface">
+            <span>Total Paid</span>
+            <span class="font-mono tabular-nums">$19.00</span>
+          </div>
+          <button type="button" class="w-full py-sm px-lg rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-light-primary">Open Support Case</button>
+        </aside>
+      </section>
+
+      <!-- Past Orders (Hidden by default) -->
+      <section id="history-orders" class="hidden flex-col gap-md">
+        <article class="p-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-md tabular-nums">#ORD-4702</span>
+              <span class="px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Fulfilled</span>
+            </div>
+            <div class="font-headline text-title-md text-light-on-surface mt-xs">Kaya Kitchen • Spiced Granola &amp; Kaya Duo</div>
+            <div class="font-body text-body-md text-light-on-surface-variant">Picked up Nov 28, 2026</div>
+          </div>
+          <span class="font-mono text-title-md tabular-nums">$18.00</span>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function filterOrders(tab, btn) {
+      document.querySelectorAll('.ord-tab').forEach((b) => {
+        const active = b === btn;
+        b.className = active
+          ? 'ord-tab px-lg py-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+          : 'ord-tab px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md';
+      });
+      document.getElementById('active-orders').classList.toggle('hidden', tab !== 'active');
+      document.getElementById('history-orders').classList.toggle('hidden', tab !== 'history');
+      document.getElementById('history-orders').classList.toggle('flex', tab === 'history');
+    }
+  </script>
+
+
+</body></html>
