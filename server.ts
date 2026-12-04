@@ -3,10 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
 import { createApiApp } from './server/app.ts';
-
-const PORT = Number(process.env.PORT) || 3000;
+import { initializeRepository } from './server/config/database.ts';
+import { getEnvConfig } from './server/config/env.ts';
 
 async function startServer() {
+  const { port } = getEnvConfig();
+  await initializeRepository();
   const app = createApiApp();
 
   if (process.env.NODE_ENV !== 'production') {
@@ -28,8 +30,8 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SmartStock server running on http://0.0.0.0:${PORT}`);
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`SmartStock server running on http://0.0.0.0:${port}`);
   });
 }
 
