@@ -3,15 +3,33 @@ import type { SmartStockStore } from './repositories/types.ts';
 import { hashPassword } from './utils/crypto.ts';
 
 export const IMAGE_ASSETS = {
-  hearthCrumb:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCrie_UyL_Ci-b4vNgUTEukTyc70_mf_yWWB-sOqWnrgH9kjxS7vzykPeJq5YLpxMCuN7cXPT0VCRKlkZGBVtLy-lebt_ZxxAuaR8zsK09IGW3cluRj5CD6Cuwy6HaYB1CxR6w6cf8u_zG0uadhPIpyEuZsRQEs0FlIJ4yKcMOaGhdGpDtL3EzZ2vVk0kx7O8sg6rp1EZJNjMoUERLjudwXf29TO4dUecR0US2St0b7hihLLC0U-54klOrSuNoQ',
-  kayaKitchen:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAF0IO7-MYvDB2VIhgzcu47e_9AuOWna-X8RLYPBRhTaXc3kInvRMXvlctwbggf5OUQoQW4GRIFudqCntMN7NCZ8JSb4fslkhp5z9T96DBgNuw4pxGvOqB144PFy5V0x-ZsfLUi5_Lwh6VejPKo3-ZK84WyY4xIMxl4zLtqUTIYlXVayaSrp8bV_Tt7r3hmqE8R7NQEIhryccxdYQBVtFZVC_BbxD6kdc4tLf5AM1xni24OUw8DT_4Ani6Lvtur',
-  linenLoom:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBSJuLcp7xDkq6HPyrsohwzyju783UZ1Hgm9dphybjIQO3IIkJiadOl5l91iaRBAY-1E7zZptB8y0cjFHIoHgBuAn87gxnbBnrtLLQ1tGodcxGNEVtjIAofNPWgsLROgXNj-nLCJvViQzriZFKq3Vs3o-3CQsGnTVBODanZBk5QGJtbPoNtXOXJWr65hP_W-VYF4JW3pVbHcFpVJLCVxj5KIpAcNSH_PJU2iM2iw6nrK2DoGa-1v0YMdTDJ',
-  ryeLoaf:
-    'https://lh3.googleusercontent.com/aida/ALJJyrC5WzWR6eq1S8kcQHKzV4E-nTaanUGPMaZ5Q3TRMpDn4107IqfPwEa0GMCKYiHU-UOpkksa8VuHLx_QHXQbiOq03olviv_Y5_5kbpxCkR0JIBcvYKpUuTw5MNUpr-s82b0daO0ODQDAhhw1c_FByn7FmQ5OFvJWI72O_V7FBerUEok2_utXXuOs5KDe8N1gutC8bpZapbC4h338r7DyjNy6S85tGpistUwq6Plp0kx-52IJfo6ca8Ot3_sH',
+  hearthCrumb: '/assets/images/hearth-crumb.jpg',
+  kayaKitchen: '/assets/images/kaya-kitchen.jpg',
+  linenLoom: '/assets/images/linen-loom.jpg',
+  ryeLoaf: '/assets/images/rye-loaf.jpg',
+  oakwoodRoasters: '/assets/images/oakwood-roasters.jpg',
 };
+
+const LEGACY_IMAGE_BY_ID: Record<string, string> = {
+  biz_hearth: IMAGE_ASSETS.hearthCrumb,
+  biz_kaya: IMAGE_ASSETS.kayaKitchen,
+  biz_linen: IMAGE_ASSETS.linenLoom,
+  biz_terra: IMAGE_ASSETS.kayaKitchen,
+  biz_oakwood: IMAGE_ASSETS.oakwoodRoasters,
+  prod_rye_loaf: IMAGE_ASSETS.ryeLoaf,
+  prod_croissant: IMAGE_ASSETS.hearthCrumb,
+  prod_boule: IMAGE_ASSETS.hearthCrumb,
+  prod_pastry_tray: IMAGE_ASSETS.hearthCrumb,
+  prod_granola: IMAGE_ASSETS.kayaKitchen,
+  prod_hamper: IMAGE_ASSETS.linenLoom,
+};
+
+export function resolveSeedImageUrl(id: string, currentUrl: string): string {
+  if (!currentUrl || currentUrl.startsWith('https://lh3.googleusercontent.com/aida/')) {
+    return LEGACY_IMAGE_BY_ID[id] || IMAGE_ASSETS.hearthCrumb;
+  }
+  return currentUrl;
+}
 
 export function createSeedData(): SmartStockStore {
   const demoPasswordHash = hashPassword('SmartStock123!');
@@ -162,7 +180,7 @@ export function createSeedData(): SmartStockStore {
         availabilityHighlight: 'Pending Review',
         primaryActionLabel: 'View Menu',
         primaryOrderTypeBadge: 'Made-to-Order',
-        imageUrl: IMAGE_ASSETS.hearthCrumb,
+        imageUrl: IMAGE_ASSETS.oakwoodRoasters,
         dateWindows: ['sat', 'sun'],
         cancellationPolicy: 'Orders may be cancelled prior to roast batch start.',
       },

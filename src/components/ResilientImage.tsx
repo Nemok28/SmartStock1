@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MaterialIcon } from './MaterialIcon.tsx';
 
 interface ResilientImageProps {
@@ -15,6 +15,10 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   fallbackIcon = 'storefront',
 }) => {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (failed || !src) {
     return (

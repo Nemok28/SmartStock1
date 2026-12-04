@@ -1,6 +1,7 @@
 import type { FulfillmentMethod, OrderType } from '../../src/types.ts';
 import { getRepository } from '../config/database.ts';
 import { sanitizeUser, type StoredUser } from '../repositories/types.ts';
+import { resolveSeedImageUrl } from '../seed.ts';
 
 export const marketplaceService = {
   async searchMarketplace(filters: {
@@ -15,7 +16,9 @@ export const marketplaceService = {
     const repo = await getRepository();
     const db = await repo.readSnapshot();
 
-    let businesses = db.businesses.filter((b) => b.status === 'approved');
+    let businesses = db.businesses
+      .filter((b) => b.status === 'approved')
+      .map((b) => ({ ...b, imageUrl: resolveSeedImageUrl(b.id, b.imageUrl) }));
     const q = filters.q?.toLowerCase();
 
     if (filters.category) {
@@ -27,9 +30,9 @@ export const marketplaceService = {
     }
 
     const approvedBizIds = new Set(businesses.map((b) => b.id));
-    let products = db.products.filter(
-      (p) => approvedBizIds.has(p.businessId) && p.status === 'published'
-    );
+    let products = db.products
+      .filter((p) => approvedBizIds.has(p.businessId) && p.status === 'published')
+      .map((p) => ({ ...p, imageUrl: resolveSeedImageUrl(p.id, p.imageUrl) }));
 
     if (filters.orderType) {
       products = products.filter((p) => p.orderType === filters.orderType);
@@ -150,8 +153,14 @@ export const marketplaceService = {
     return {
       session: sanitizeUser(user),
       users: db.users.map(sanitizeUser),
-      businesses: visibleBusinesses,
-      products: visibleProducts,
+      businesses: visibleBusinesses.map((b) => ({
+        ...b,
+        imageUrl: resolveSeedImageUrl(b.id, b.imageUrl),
+      })),
+      products: visibleProducts.map((p) => ({
+        ...p,
+        imageUrl: resolveSeedImageUrl(p.id, p.imageUrl),
+      })),
       orders: visibleOrders,
       inventory: visibleInventory,
       movements: visibleMovements,
