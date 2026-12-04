@@ -85,7 +85,7 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
             <form
               role="search"
               onSubmit={(e) => e.preventDefault()}
-              className="hidden lg:flex items-center gap-sm flex-1 max-w-md px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary"
+              className="hidden xl:flex items-center gap-sm flex-1 max-w-md px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary"
             >
               <MaterialIcon name="search" className="text-[20px] text-light-on-surface-variant" />
               <input
@@ -345,8 +345,8 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
           </nav>
         </div>
 
-        {/* Mobile Search & Active Pickup/Delivery Bar */}
-        <div className="lg:hidden px-md sm:px-lg pb-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-sm">
+        {/* Mobile & Tablet Search + Active Pickup/Delivery Bar */}
+        <div className="xl:hidden px-md sm:px-lg pb-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-sm">
           {activeRoute === 'discover' && (
             <form
               role="search"
