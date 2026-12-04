@@ -1,6 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { api, type BootstrapPayload } from './api.ts';
-import type { Business, FulfillmentMethod } from './types.ts';
+import {
+  api,
+  getStoredAuthToken,
+  setStoredAuthToken,
+  type BootstrapPayload,
+} from './api.ts';
+import type { Business, FulfillmentMethod, UserSession } from './types.ts';
+import { LoginModal, RegisterModal } from './components/AuthModals.tsx';
 import { Modal } from './components/Modal.tsx';
 import { CustomerShell, type CustomerRoute } from './components/customer/CustomerShell.tsx';
 import { MarketplaceView } from './components/customer/MarketplaceView.tsx';
@@ -19,6 +25,11 @@ import { AdminSupportOrdersView } from './components/admin/AdminSupportOrdersVie
 
 export default function App() {
   const [activeUserId, setActiveUserId] = useState<string>('usr_cust_1');
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() =>
+    Boolean(getStoredAuthToken())
+  );
+  const [loginOpen, setLoginOpen] = useState<boolean>(false);
+  const [registerOpen, setRegisterOpen] = useState<boolean>(false);
   const [data, setData] = useState<BootstrapPayload | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -59,7 +70,20 @@ export default function App() {
     try {
       const res = await api.bootstrap(userId);
       setData(res);
+      setActiveUserId(res.session.id);
     } catch (err: unknown) {
+      if (getStoredAuthToken()) {
+        setStoredAuthToken(null);
+        setIsAuthenticated(false);
+        try {
+          const fallback = await api.bootstrap('usr_cust_1');
+          setData(fallback);
+          setActiveUserId(fallback.session.id);
+          return;
+        } catch {
+          // Fall through to normal error display
+        }
+      }
       setLoadError(err instanceof Error ? err.message : 'Unable to reach SmartStock API');
     } finally {
       setLoading(false);
@@ -70,7 +94,19 @@ export default function App() {
     loadData(activeUserId);
   }, [activeUserId, loadData]);
 
+  const setPortalRouteForRole = (role: UserSession['role']) => {
+    if (role === 'customer') {
+      setCustomerRoute('discover');
+    } else if (role === 'business_owner' || role === 'business_staff') {
+      setBusinessTab('dashboard');
+    } else if (role === 'admin') {
+      setAdminTab('applications');
+    }
+  };
+
   const handleSwitchUser = async (userId: string) => {
+    setStoredAuthToken(null);
+    setIsAuthenticated(false);
     setActiveUserId(userId);
     setLoading(true);
     if (userId === 'usr_cust_1') {
@@ -80,6 +116,22 @@ export default function App() {
     } else if (userId === 'usr_adm_1') {
       setAdminTab('applications');
     }
+  };
+
+  const handleAuthSuccess = async (token: string, user: UserSession) => {
+    setStoredAuthToken(token);
+    setIsAuthenticated(true);
+    setPortalRouteForRole(user.role);
+    setActiveUserId(user.id);
+    await loadData(user.id);
+  };
+
+  const handleLogout = () => {
+    setStoredAuthToken(null);
+    setIsAuthenticated(false);
+    setCustomerRoute('discover');
+    setActiveUserId('usr_cust_1');
+    setLoading(true);
   };
 
   if (loading && !data) {
@@ -165,110 +217,146 @@ export default function App() {
     const ownOrders = orders.filter((o) => o.businessId === session.businessId);
 
     return (
-      <BusinessShell
-        session={session}
-        users={users}
-        business={ownBusiness}
-        orders={ownOrders}
-        inventory={inventory}
-        activeTab={businessTab}
-        onSelectTab={setBusinessTab}
-        onSwitchUser={handleSwitchUser}
-      >
-        {(businessTab === 'dashboard' || businessTab === 'orders') && (
-          <BusinessOperationsView
-            orders={ownOrders}
-            products={ownProducts}
-            inventory={inventory}
-            mode={businessTab}
-            onTransitionOrder={async (orderId, payload) => {
-              await api.transitionBusinessOrder(activeUserId, orderId, payload);
-              await loadData(activeUserId);
-            }}
-            onRecordMovement={async (itemId, payload) => {
-              await api.recordStockMovement(activeUserId, itemId, payload);
-              await loadData(activeUserId);
-            }}
-            onOpenInventory={() => setBusinessTab('inventory')}
-          />
-        )}
+      <>
+        <BusinessShell
+          session={session}
+          users={users}
+          isAuthenticated={isAuthenticated}
+          business={ownBusiness}
+          orders={ownOrders}
+          inventory={inventory}
+          activeTab={businessTab}
+          onSelectTab={setBusinessTab}
+          onSwitchUser={handleSwitchUser}
+          onOpenLogin={() => setLoginOpen(true)}
+          onOpenRegister={() => setRegisterOpen(true)}
+          onLogout={handleLogout}
+        >
+          {(businessTab === 'dashboard' || businessTab === 'orders') && (
+            <BusinessOperationsView
+              orders={ownOrders}
+              products={ownProducts}
+              inventory={inventory}
+              mode={businessTab}
+              onTransitionOrder={async (orderId, payload) => {
+                await api.transitionBusinessOrder(activeUserId, orderId, payload);
+                await loadData(activeUserId);
+              }}
+              onRecordMovement={async (itemId, payload) => {
+                await api.recordStockMovement(activeUserId, itemId, payload);
+                await loadData(activeUserId);
+              }}
+              onOpenInventory={() => setBusinessTab('inventory')}
+            />
+          )}
 
-        {businessTab === 'products' && (
-          <BusinessProductEditorView
-            products={ownProducts}
-            userRole={session.role}
-            onUpdateProduct={async (productId, patch) => {
-              await api.updateProduct(activeUserId, productId, patch);
-              await loadData(activeUserId);
-            }}
-            onCreateProduct={async (payload) => {
-              const res = await api.createProduct(activeUserId, payload);
-              await loadData(activeUserId);
-              return res.product;
-            }}
-          />
-        )}
+          {businessTab === 'products' && (
+            <BusinessProductEditorView
+              products={ownProducts}
+              userRole={session.role}
+              onUpdateProduct={async (productId, patch) => {
+                await api.updateProduct(activeUserId, productId, patch);
+                await loadData(activeUserId);
+              }}
+              onCreateProduct={async (payload) => {
+                const res = await api.createProduct(activeUserId, payload);
+                await loadData(activeUserId);
+                return res.product;
+              }}
+            />
+          )}
 
-        {(businessTab === 'inventory' || businessTab === 'movements') && (
-          <BusinessInventoryView
-            inventory={inventory}
-            movements={movements}
-            focusTab={businessTab}
-            onCreateItem={async (payload) => {
-              await api.createInventoryItem(activeUserId, payload);
-              await loadData(activeUserId);
-            }}
-            onRecordMovement={async (itemId, payload) => {
-              await api.recordStockMovement(activeUserId, itemId, payload);
-              await loadData(activeUserId);
-            }}
-          />
-        )}
+          {(businessTab === 'inventory' || businessTab === 'movements') && (
+            <BusinessInventoryView
+              inventory={inventory}
+              movements={movements}
+              focusTab={businessTab}
+              onCreateItem={async (payload) => {
+                await api.createInventoryItem(activeUserId, payload);
+                await loadData(activeUserId);
+              }}
+              onRecordMovement={async (itemId, payload) => {
+                await api.recordStockMovement(activeUserId, itemId, payload);
+                await loadData(activeUserId);
+              }}
+            />
+          )}
 
-        {businessTab === 'reports' && (
-          <BusinessReportsView orders={ownOrders} products={ownProducts} movements={movements} />
-        )}
-      </BusinessShell>
+          {businessTab === 'reports' && (
+            <BusinessReportsView orders={ownOrders} products={ownProducts} movements={movements} />
+          )}
+        </BusinessShell>
+        <LoginModal
+          open={loginOpen}
+          onClose={() => setLoginOpen(false)}
+          onSuccess={handleAuthSuccess}
+          onSwitchToRegister={() => setRegisterOpen(true)}
+        />
+        <RegisterModal
+          open={registerOpen}
+          onClose={() => setRegisterOpen(false)}
+          onSuccess={handleAuthSuccess}
+          onSwitchToLogin={() => setLoginOpen(true)}
+        />
+      </>
     );
   }
 
   // Render Platform Admin Console
   if (session.role === 'admin') {
     return (
-      <AdminShell
-        session={session}
-        users={users}
-        businesses={businesses}
-        supportCases={supportCases}
-        activeTab={adminTab}
-        onSelectTab={setAdminTab}
-        onSwitchUser={handleSwitchUser}
-      >
-        {(adminTab === 'applications' || adminTab === 'businesses' || adminTab === 'audit') && (
-          <AdminVerificationView
-            businesses={businesses}
-            supportCases={supportCases}
-            auditEvents={auditEvents}
-            viewMode={adminTab}
-            onBusinessDecision={async (businessId, payload) => {
-              await api.adminBusinessDecision(activeUserId, businessId, payload);
-              await loadData(activeUserId);
-            }}
-          />
-        )}
+      <>
+        <AdminShell
+          session={session}
+          users={users}
+          isAuthenticated={isAuthenticated}
+          businesses={businesses}
+          supportCases={supportCases}
+          activeTab={adminTab}
+          onSelectTab={setAdminTab}
+          onSwitchUser={handleSwitchUser}
+          onOpenLogin={() => setLoginOpen(true)}
+          onOpenRegister={() => setRegisterOpen(true)}
+          onLogout={handleLogout}
+        >
+          {(adminTab === 'applications' || adminTab === 'businesses' || adminTab === 'audit') && (
+            <AdminVerificationView
+              businesses={businesses}
+              supportCases={supportCases}
+              auditEvents={auditEvents}
+              viewMode={adminTab}
+              onBusinessDecision={async (businessId, payload) => {
+                await api.adminBusinessDecision(activeUserId, businessId, payload);
+                await loadData(activeUserId);
+              }}
+            />
+          )}
 
-        {(adminTab === 'orders' || adminTab === 'payments' || adminTab === 'complaints') && (
-          <AdminSupportOrdersView
-            supportCases={supportCases}
-            orders={orders}
-            viewMode={adminTab}
-            onResolveCase={async (caseId, payload) => {
-              await api.adminResolveSupportCase(activeUserId, caseId, payload);
-              await loadData(activeUserId);
-            }}
-          />
-        )}
-      </AdminShell>
+          {(adminTab === 'orders' || adminTab === 'payments' || adminTab === 'complaints') && (
+            <AdminSupportOrdersView
+              supportCases={supportCases}
+              orders={orders}
+              viewMode={adminTab}
+              onResolveCase={async (caseId, payload) => {
+                await api.adminResolveSupportCase(activeUserId, caseId, payload);
+                await loadData(activeUserId);
+              }}
+            />
+          )}
+        </AdminShell>
+        <LoginModal
+          open={loginOpen}
+          onClose={() => setLoginOpen(false)}
+          onSuccess={handleAuthSuccess}
+          onSwitchToRegister={() => setRegisterOpen(true)}
+        />
+        <RegisterModal
+          open={registerOpen}
+          onClose={() => setRegisterOpen(false)}
+          onSuccess={handleAuthSuccess}
+          onSwitchToLogin={() => setLoginOpen(true)}
+        />
+      </>
     );
   }
 
@@ -288,26 +376,31 @@ export default function App() {
   ).length;
 
   return (
-    <CustomerShell
-      session={session}
-      users={users}
-      activeRoute={customerRoute}
-      searchQuery={searchQuery}
-      onSearchChange={setSearchQuery}
-      fulfillment={fulfillment}
-      onFulfillmentChange={setFulfillment}
-      locationLabel={locationLabel}
-      onOpenLocationModal={() => setLocationModalOpen(true)}
-      onNavigate={setCustomerRoute}
-      onSwitchUser={handleSwitchUser}
-      onOpenApplyModal={() => setApplyOpen(true)}
-      notifications={notifications}
-      onMarkNotificationsRead={async () => {
-        await api.markNotificationsRead(activeUserId);
-        await loadData(activeUserId);
-      }}
-      activeOrderCount={activeOrderCount}
-    >
+    <>
+      <CustomerShell
+        session={session}
+        users={users}
+        isAuthenticated={isAuthenticated}
+        activeRoute={customerRoute}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        fulfillment={fulfillment}
+        onFulfillmentChange={setFulfillment}
+        locationLabel={locationLabel}
+        onOpenLocationModal={() => setLocationModalOpen(true)}
+        onNavigate={setCustomerRoute}
+        onSwitchUser={handleSwitchUser}
+        onOpenApplyModal={() => setApplyOpen(true)}
+        onOpenLogin={() => setLoginOpen(true)}
+        onOpenRegister={() => setRegisterOpen(true)}
+        onLogout={handleLogout}
+        notifications={notifications}
+        onMarkNotificationsRead={async () => {
+          await api.markNotificationsRead(activeUserId);
+          await loadData(activeUserId);
+        }}
+        activeOrderCount={activeOrderCount}
+      >
       {quoteConfirmation && (
         <div className="max-w-[1280px] w-full mx-auto px-lg md:px-xl pt-md">
           <div className="p-md rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md flex items-center justify-between">
@@ -356,6 +449,7 @@ export default function App() {
           products={products}
           searchQuery={searchQuery}
           fulfillment={fulfillment}
+          onFulfillmentChange={setFulfillment}
           onSelectBusiness={(bizId) => {
             setSelectedBusinessId(bizId);
             setCustomerRoute('seller');
@@ -379,6 +473,8 @@ export default function App() {
           business={activeBusiness}
           allBusinesses={businesses}
           products={products}
+          fulfillment={fulfillment}
+          onFulfillmentChange={setFulfillment}
           onBack={() => setCustomerRoute('discover')}
           onSelectBusiness={(bizId) => setSelectedBusinessId(bizId)}
           onSelectProduct={(prodId) => {
@@ -396,6 +492,8 @@ export default function App() {
         <ProductDetailView
           product={activeProduct}
           business={activeProductBusiness}
+          defaultFulfillment={fulfillment}
+          onFulfillmentChange={setFulfillment}
           onBack={() => setCustomerRoute('discover')}
           onViewSeller={(bizId) => {
             setSelectedBusinessId(bizId);
@@ -433,10 +531,14 @@ export default function App() {
         <CustomerAccountView
           session={session}
           users={users}
+          isAuthenticated={isAuthenticated}
           notifications={notifications}
           enquiries={enquiries}
           onSwitchUser={handleSwitchUser}
           onOpenApplyModal={() => setApplyOpen(true)}
+          onOpenLogin={() => setLoginOpen(true)}
+          onOpenRegister={() => setRegisterOpen(true)}
+          onLogout={handleLogout}
           onMarkRead={async () => {
             await api.markNotificationsRead(activeUserId);
             await loadData(activeUserId);
@@ -492,7 +594,7 @@ export default function App() {
               className="rounded-md border border-light-outline-variant bg-light-surface px-md py-sm font-body text-body-md"
             />
           </label>
-          <div className="grid grid-cols-2 gap-md">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
             <label className="flex flex-col gap-xs">
               <span className="font-label text-label-md text-light-on-surface">Target Date</span>
               <input
@@ -565,7 +667,7 @@ export default function App() {
               className="rounded-md border border-light-outline-variant bg-light-surface px-md py-sm font-body text-body-md"
             />
           </label>
-          <div className="grid grid-cols-2 gap-md">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
             <label className="flex flex-col gap-xs">
               <span className="font-label text-label-md text-light-on-surface">Category</span>
               <input
@@ -599,7 +701,7 @@ export default function App() {
               className="rounded-md border border-light-outline-variant bg-light-surface px-md py-sm font-body text-body-md"
             />
           </label>
-          <div className="grid grid-cols-2 gap-md">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
             <label className="flex flex-col gap-xs">
               <span className="font-label text-label-md text-light-on-surface">Owner Name</span>
               <input
@@ -642,5 +744,18 @@ export default function App() {
         </form>
       </Modal>
     </CustomerShell>
+    <LoginModal
+      open={loginOpen}
+      onClose={() => setLoginOpen(false)}
+      onSuccess={handleAuthSuccess}
+      onSwitchToRegister={() => setRegisterOpen(true)}
+    />
+    <RegisterModal
+      open={registerOpen}
+      onClose={() => setRegisterOpen(false)}
+      onSuccess={handleAuthSuccess}
+      onSwitchToLogin={() => setLoginOpen(true)}
+    />
+  </>
   );
 }

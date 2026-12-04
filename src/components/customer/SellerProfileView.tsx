@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Business, Product } from '../../types.ts';
+import type { Business, FulfillmentMethod, Product } from '../../types.ts';
 import { MaterialIcon } from '../MaterialIcon.tsx';
 import { ResilientImage } from '../ResilientImage.tsx';
 
@@ -7,6 +7,8 @@ interface SellerProfileViewProps {
   business: Business;
   allBusinesses: Business[];
   products: Product[];
+  fulfillment: FulfillmentMethod;
+  onFulfillmentChange: (method: FulfillmentMethod) => void;
   onBack: () => void;
   onSelectBusiness: (id: string) => void;
   onSelectProduct: (id: string) => void;
@@ -17,6 +19,8 @@ export const SellerProfileView: React.FC<SellerProfileViewProps> = ({
   business,
   allBusinesses,
   products,
+  fulfillment,
+  onFulfillmentChange,
   onBack,
   onSelectBusiness,
   onSelectProduct,
@@ -25,27 +29,31 @@ export const SellerProfileView: React.FC<SellerProfileViewProps> = ({
   const sellerProducts = products.filter(
     (p) => p.businessId === business.id && p.status === 'published'
   );
+  const matchingProducts = sellerProducts.filter((p) =>
+    p.fulfillmentMethods.includes(fulfillment)
+  );
+  const displayedProducts = matchingProducts.length > 0 ? matchingProducts : sellerProducts;
   const approvedSellers = allBusinesses.filter((b) => b.status === 'approved');
 
   return (
-    <main className="flex-1 max-w-[1280px] w-full mx-auto px-lg md:px-xl py-xl flex flex-col gap-xl">
-      <div className="flex flex-wrap items-center justify-between gap-md">
+    <main className="flex-1 max-w-[1280px] w-full mx-auto px-md sm:px-lg md:px-xl py-lg sm:py-xl flex flex-col gap-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-md"
+          className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-md self-start"
         >
           <MaterialIcon name="arrow_back" className="text-[18px]" />
           <span>Back to Marketplace</span>
         </button>
 
-        <div className="flex items-center gap-xs overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-xs overflow-x-auto no-scrollbar max-w-full pb-xs">
           {approvedSellers.map((s) => (
             <button
               key={s.id}
               type="button"
               onClick={() => onSelectBusiness(s.id)}
-              className={`px-md py-xs rounded-full font-label text-label-md whitespace-nowrap transition-colors ${
+              className={`px-md py-xs rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors ${
                 s.id === business.id
                   ? 'bg-light-primary text-light-on-primary'
                   : 'bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low'
@@ -96,6 +104,39 @@ export const SellerProfileView: React.FC<SellerProfileViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-sm pt-xs">
+            <div
+              className="inline-flex items-center p-xs rounded-full bg-light-surface-container border border-light-outline-variant"
+              role="group"
+              aria-label="Seller fulfillment preference"
+            >
+              <button
+                type="button"
+                disabled={!business.fulfillmentMethods.includes('pickup')}
+                onClick={() => onFulfillmentChange('pickup')}
+                className={`inline-flex items-center gap-xs px-md py-xs rounded-full font-label text-label-md transition-colors disabled:opacity-40 ${
+                  fulfillment === 'pickup'
+                    ? 'bg-light-secondary text-light-on-secondary'
+                    : 'text-light-on-surface-variant'
+                }`}
+              >
+                <MaterialIcon name="storefront" className="text-[16px]" />
+                <span>Pickup</span>
+              </button>
+              <button
+                type="button"
+                disabled={!business.fulfillmentMethods.includes('delivery')}
+                onClick={() => onFulfillmentChange('delivery')}
+                className={`inline-flex items-center gap-xs px-md py-xs rounded-full font-label text-label-md transition-colors disabled:opacity-40 ${
+                  fulfillment === 'delivery'
+                    ? 'bg-light-secondary text-light-on-secondary'
+                    : 'text-light-on-surface-variant'
+                }`}
+              >
+                <MaterialIcon name="local_shipping" className="text-[16px]" />
+                <span>Delivery</span>
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={() => onRequestQuote(business)}
@@ -109,29 +150,34 @@ export const SellerProfileView: React.FC<SellerProfileViewProps> = ({
 
       {/* Seller Catalogue */}
       <section className="flex flex-col gap-md">
-        <div className="flex items-baseline justify-between">
+        <div className="flex flex-wrap items-baseline justify-between gap-sm">
           <h2 className="font-headline text-headline-md text-light-on-surface">
-            Available Offerings ({sellerProducts.length})
+            Available Offerings ({displayedProducts.length})
           </h2>
+          {matchingProducts.length === 0 && sellerProducts.length > 0 && (
+            <span className="font-label text-label-md text-light-primary">
+              Showing Pickup offerings (Delivery unavailable for these items)
+            </span>
+          )}
         </div>
 
-        {sellerProducts.length === 0 ? (
-          <div className="p-xl rounded-lg bg-light-surface-container-low border border-light-outline-variant text-center">
+        {displayedProducts.length === 0 ? (
+          <div className="p-lg sm:p-xl rounded-lg bg-light-surface-container-low border border-light-outline-variant text-center">
             <p className="font-body text-body-md text-light-on-surface-variant">
               No published offerings at the moment. You can submit a custom quote enquiry above.
             </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
-            {sellerProducts.map((prod) => {
+            {displayedProducts.map((prod) => {
               const slot = prod.slots[0];
               return (
                 <article
                   key={prod.id}
                   className="p-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-md"
                 >
-                  <div className="flex gap-md">
-                    <div className="w-24 h-24 rounded-md overflow-hidden shrink-0 bg-light-surface-container">
+                  <div className="flex flex-col sm:flex-row gap-md">
+                    <div className="w-full sm:w-24 h-40 sm:h-24 rounded-md overflow-hidden shrink-0 bg-light-surface-container">
                       <ResilientImage src={prod.imageUrl} alt={prod.title} />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -146,9 +192,21 @@ export const SellerProfileView: React.FC<SellerProfileViewProps> = ({
                       <p className="font-body text-body-md text-light-on-surface-variant mt-xs line-clamp-2">
                         {prod.description}
                       </p>
+                      <div className="flex flex-wrap gap-xs mt-sm">
+                        {prod.fulfillmentMethods.includes('pickup') && (
+                          <span className="px-sm py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">
+                            Pickup · Free
+                          </span>
+                        )}
+                        {prod.fulfillmentMethods.includes('delivery') && (
+                          <span className="px-sm py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">
+                            Delivery · +${prod.deliveryFee.toFixed(2)}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between gap-sm pt-sm border-t border-light-surface-container">
+                  <div className="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-light-surface-container">
                     <span className="font-label text-label-md text-light-primary tabular-nums">
                       {prod.orderType === 'ready-stock'
                         ? `Ready Stock · ${prod.stockOnHand ?? 0} available`
@@ -157,7 +215,7 @@ export const SellerProfileView: React.FC<SellerProfileViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectProduct(prod.id)}
-                      className="px-lg py-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md"
+                      className="px-lg py-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md whitespace-nowrap"
                     >
                       Configure Order
                     </button>

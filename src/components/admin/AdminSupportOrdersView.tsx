@@ -106,7 +106,7 @@ export const AdminSupportOrdersView: React.FC<AdminSupportOrdersViewProps> = ({
         />
       </header>
 
-      <main className="flex-1 p-lg md:p-xl flex flex-col gap-xl max-w-[1200px]">
+      <main className="flex-1 w-full p-md sm:p-lg md:p-xl flex flex-col gap-xl max-w-[1200px]">
         {toast && (
           <div className="p-md rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md flex items-center justify-between">
             <span>{toast}</span>
@@ -175,7 +175,7 @@ export const AdminSupportOrdersView: React.FC<AdminSupportOrdersViewProps> = ({
 
             {/* Right: Case Investigation & Refund Action */}
             {activeCase && (
-              <aside className="lg:col-span-5 p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-md">
+              <aside className="lg:col-span-5 p-lg sm:p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-md">
                 <div className="flex items-center justify-between pb-md border-b border-light-surface-container">
                   <h2 className="font-headline text-title-lg text-light-on-surface">
                     #{activeCase.id} Resolution

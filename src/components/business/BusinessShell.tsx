@@ -13,24 +13,32 @@ export type BusinessTab =
 interface BusinessShellProps {
   session: UserSession;
   users: UserSession[];
+  isAuthenticated: boolean;
   business?: Business;
   orders: Order[];
   inventory: InventoryItem[];
   activeTab: BusinessTab;
   onSelectTab: (tab: BusinessTab) => void;
   onSwitchUser: (userId: string) => void;
+  onOpenLogin: () => void;
+  onOpenRegister: () => void;
+  onLogout: () => void;
   children: React.ReactNode;
 }
 
 export const BusinessShell: React.FC<BusinessShellProps> = ({
   session,
   users,
+  isAuthenticated,
   business,
   orders,
   inventory,
   activeTab,
   onSelectTab,
   onSwitchUser,
+  onOpenLogin,
+  onOpenRegister,
+  onLogout,
   children,
 }) => {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -128,6 +136,45 @@ export const BusinessShell: React.FC<BusinessShellProps> = ({
           <span className="font-mono text-mono-md text-light-primary tabular-nums">
             Fri 18:00 (22h left)
           </span>
+        </div>
+
+        <div className="pt-sm border-t border-light-outline-variant flex flex-col gap-xs">
+          <span className="font-label text-label-sm text-light-outline">Account</span>
+          {!isAuthenticated ? (
+            <div className="grid grid-cols-2 gap-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  onOpenLogin();
+                }}
+                className="px-sm py-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-sm text-center"
+              >
+                Log in
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  onOpenRegister();
+                }}
+                className="px-sm py-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm text-center"
+              >
+                Register
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                onLogout();
+              }}
+              className="px-sm py-xs rounded-md border border-light-error/40 text-light-error hover:bg-light-error-container/30 font-label text-label-sm text-center"
+            >
+              Log out ({session.name})
+            </button>
+          )}
         </div>
 
         <div className="pt-sm border-t border-light-outline-variant flex flex-col gap-xs">

@@ -23,14 +23,14 @@ export const Modal: React.FC<ModalProps> = ({ open, onClose, title, subtitle, ch
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-lg"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-md sm:p-lg"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-xl flex flex-col gap-lg max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-lg sm:p-xl flex flex-col gap-md sm:gap-lg max-h-[90dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-md pb-md border-b border-light-surface-container">

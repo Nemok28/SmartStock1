@@ -6,6 +6,8 @@ import { ResilientImage } from '../ResilientImage.tsx';
 interface ProductDetailViewProps {
   product: Product;
   business: Business;
+  defaultFulfillment: FulfillmentMethod;
+  onFulfillmentChange?: (method: FulfillmentMethod) => void;
   onBack: () => void;
   onViewSeller: (businessId: string) => void;
   onViewOrders: () => void;
@@ -22,13 +24,20 @@ interface ProductDetailViewProps {
 export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   product,
   business,
+  defaultFulfillment,
+  onFulfillmentChange,
   onBack,
   onViewSeller,
   onViewOrders,
   onSubmitOrder,
 }) => {
-  const [fulfillment, setFulfillment] = useState<FulfillmentMethod>(
-    product.fulfillmentMethods[0] || 'pickup'
+  const resolveInitialFulfillment = (preferred: FulfillmentMethod): FulfillmentMethod =>
+    product.fulfillmentMethods.includes(preferred)
+      ? preferred
+      : product.fulfillmentMethods[0] || 'pickup';
+
+  const [fulfillment, setFulfillment] = useState<FulfillmentMethod>(() =>
+    resolveInitialFulfillment(defaultFulfillment)
   );
   const [selectedSlotId, setSelectedSlotId] = useState<string>(product.slots[0]?.id || '');
   const [qty, setQty] = useState<number>(Math.min(2, product.maxQtyPerOrder));
@@ -36,16 +45,23 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
-  const [idempotencyKey, setIdempotencyKey] = useState<string>(() => `key_${Date.now()}_${Math.random()}`);
+  const [idempotencyKey, setIdempotencyKey] = useState<string>(
+    () => `key_${Date.now()}_${Math.random()}`
+  );
 
   useEffect(() => {
-    setFulfillment(product.fulfillmentMethods[0] || 'pickup');
+    setFulfillment(resolveInitialFulfillment(defaultFulfillment));
     setSelectedSlotId(product.slots[0]?.id || '');
     setQty(Math.min(2, product.maxQtyPerOrder));
     setConfirmedOrder(null);
     setErrorMsg(null);
     setIdempotencyKey(`key_${Date.now()}_${Math.random()}`);
-  }, [product.id]);
+  }, [product.id, defaultFulfillment]);
+
+  const handleSelectFulfillment = (method: FulfillmentMethod) => {
+    setFulfillment(method);
+    onFulfillmentChange?.(method);
+  };
 
   const activeSlot = product.slots.find((s) => s.id === selectedSlotId) || product.slots[0];
   const remainingCount =
@@ -82,9 +98,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
   return (
     <div className="flex-1 flex flex-col">
-      {/* Contextual Sub-Header matching Stitch Product_Detail___Pre-Order__Desktop_.html */}
+      {/* Contextual Sub-Header */}
       <div className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-[1280px] mx-auto px-lg md:px-xl py-md flex items-center justify-between gap-md">
+        <div className="max-w-[1280px] mx-auto px-md sm:px-lg md:px-xl py-md flex flex-wrap items-center justify-between gap-sm">
           <div className="flex items-center gap-md min-w-0">
             <button
               type="button"
@@ -110,7 +126,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       </div>
 
       {/* Main Two-Column Product & Pre-Order Flow */}
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-lg md:px-xl py-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-md sm:px-lg md:px-xl py-lg sm:py-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
         {/* Left Column */}
         <div className="lg:col-span-7 flex flex-col gap-lg">
           <div className="relative overflow-hidden rounded-lg aspect-[16/10] bg-light-surface-container border border-light-outline-variant">
@@ -120,7 +136,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               className="w-full h-full object-cover"
               fallbackIcon="bakery_dining"
             />
-            <span className="absolute top-md left-md inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-md">
+            <span className="absolute top-md left-md inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm sm:text-label-md">
               {product.orderType === 'ready-stock'
                 ? 'Ready Stock · Immediate Pickup'
                 : `${product.orderType === 'made-to-order' ? 'Made-to-Order' : 'Pre-Order'} · ${product.leadTimeHours}h Lead Time`}
@@ -128,9 +144,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </div>
 
           <div className="flex flex-col gap-md">
-            <div className="flex items-start justify-between gap-md">
-              <div>
-                <h1 className="font-headline text-headline-lg text-light-on-surface">
+            <div className="flex flex-wrap items-start justify-between gap-md">
+              <div className="min-w-0">
+                <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">
                   {product.title}
                 </h1>
                 <p className="font-body text-body-lg text-light-on-surface-variant mt-xs">
@@ -143,13 +159,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             </div>
 
             {/* Seller Attribution Card */}
-            <div className="flex items-center justify-between gap-md p-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-md p-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
               <div className="flex items-center gap-md min-w-0">
                 <div className="w-12 h-12 rounded-md overflow-hidden shrink-0 bg-light-surface-container">
                   <ResilientImage src={business.imageUrl} alt={business.name} />
                 </div>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-xs">
+                  <div className="flex flex-wrap items-center gap-xs">
                     <span className="font-headline text-title-md text-light-on-surface truncate">
                       {business.name}
                     </span>
@@ -157,15 +173,18 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                       Verified
                     </span>
                   </div>
-                  <p className="font-body text-body-md text-light-on-surface-variant truncate">
-                    {business.location} · {business.distanceKm} km · Pickup &amp; Local Delivery
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    {business.location} · {business.distanceKm} km ·{' '}
+                    {product.fulfillmentMethods.includes('delivery')
+                      ? 'Pickup & Local Delivery'
+                      : 'Pickup Only'}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => onViewSeller(business.id)}
-                className="px-md py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-light-primary whitespace-nowrap shrink-0"
+                className="px-md py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-light-primary whitespace-nowrap shrink-0 self-start sm:self-auto"
               >
                 View Seller
               </button>
@@ -196,24 +215,33 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         </div>
 
         {/* Right Column: Pre-Order Configurator */}
-        <aside className="lg:col-span-5 p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(27,28,25,0.04)] flex flex-col gap-lg">
-          <div className="flex items-center justify-between pb-md border-b border-light-surface-container">
+        <aside className="lg:col-span-5 p-lg sm:p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(27,28,25,0.04)] flex flex-col gap-lg">
+          <div className="flex items-center justify-between gap-sm pb-md border-b border-light-surface-container">
             <h2 className="font-headline text-title-lg text-light-on-surface">
               Configure {product.orderType === 'ready-stock' ? 'Order' : 'Pre-Order'}
             </h2>
-            <span className="font-mono text-mono-md text-light-primary tabular-nums">
+            <span className="font-mono text-mono-md text-light-primary tabular-nums shrink-0">
               {remainingCount} {product.orderType === 'ready-stock' ? 'in stock' : 'slots left'}
             </span>
           </div>
 
-          {/* Fulfillment Method */}
+          {/* Active Fulfillment Method */}
           <div className="flex flex-col gap-sm">
-            <span className="font-label text-label-md text-light-on-surface">Fulfillment Method</span>
-            <div className="grid grid-cols-2 gap-sm">
+            <div className="flex items-center justify-between gap-sm">
+              <span className="font-label text-label-md text-light-on-surface">
+                Fulfillment Method
+              </span>
+              {!product.fulfillmentMethods.includes('delivery') && (
+                <span className="font-label text-label-sm text-light-on-surface-variant">
+                  Pickup only for this item
+                </span>
+              )}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-sm">
               <button
                 type="button"
                 disabled={!product.fulfillmentMethods.includes('pickup')}
-                onClick={() => setFulfillment('pickup')}
+                onClick={() => handleSelectFulfillment('pickup')}
                 className={`flex items-center justify-center gap-xs py-sm px-md rounded-md border font-label text-label-md transition-colors ${
                   fulfillment === 'pickup'
                     ? 'bg-light-secondary-container border-light-secondary text-light-on-secondary-container'
@@ -221,12 +249,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 }`}
               >
                 <MaterialIcon name="storefront" className="text-[18px]" />
-                <span>Pickup ($0)</span>
+                <span>Pickup (Free)</span>
               </button>
               <button
                 type="button"
                 disabled={!product.fulfillmentMethods.includes('delivery')}
-                onClick={() => setFulfillment('delivery')}
+                onClick={() => handleSelectFulfillment('delivery')}
                 className={`flex items-center justify-center gap-xs py-sm px-md rounded-md border font-label text-label-md transition-colors ${
                   fulfillment === 'delivery'
                     ? 'bg-light-secondary-container border-light-secondary text-light-on-secondary-container'
@@ -237,13 +265,18 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 <span>Delivery (${product.deliveryFee.toFixed(2)})</span>
               </button>
             </div>
+            <p className="font-body text-label-sm text-light-on-surface-variant">
+              {fulfillment === 'delivery'
+                ? `Local delivery from ${business.location} (+$${product.deliveryFee.toFixed(2)} flat fee).`
+                : `Pickup counter: ${business.address}.`}
+            </p>
           </div>
 
           {/* Date & Capacity Slot */}
           {product.slots.length > 0 && (
             <div className="flex flex-col gap-sm">
               <span className="font-label text-label-md text-light-on-surface">
-                Select Ready Window
+                Select {fulfillment === 'delivery' ? 'Delivery' : 'Ready'} Window
               </span>
               <div className="flex flex-col gap-sm">
                 {product.slots.map((slot) => {
@@ -254,13 +287,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                       type="button"
                       disabled={slot.remaining < 1}
                       onClick={() => setSelectedSlotId(slot.id)}
-                      className={`flex items-center justify-between p-md rounded-md border text-left transition-colors ${
+                      className={`flex items-center justify-between gap-sm p-md rounded-md border text-left transition-colors ${
                         active
                           ? 'bg-light-surface-variant border-light-primary'
                           : 'bg-light-surface-container-lowest border-light-outline-variant hover:border-light-primary disabled:opacity-40'
                       }`}
                     >
-                      <div>
+                      <div className="min-w-0">
                         <div className="font-label text-label-md text-light-on-surface">
                           {slot.dateLabel} · {slot.timeWindow}
                         </div>
@@ -269,7 +302,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                         </div>
                       </div>
                       <span
-                        className={`font-mono text-label-md tabular-nums ${
+                        className={`font-mono text-label-md tabular-nums shrink-0 ${
                           active ? 'text-light-primary' : 'text-light-secondary'
                         }`}
                       >
@@ -285,7 +318,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           {/* Payment Preference */}
           <div className="flex flex-col gap-sm">
             <span className="font-label text-label-md text-light-on-surface">Payment Method</span>
-            <div className="grid grid-cols-2 gap-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-sm">
               <button
                 type="button"
                 onClick={() => setPaymentMode('card')}
@@ -306,13 +339,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     : 'bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface-variant'
                 }`}
               >
-                Pay at Pickup
+                {fulfillment === 'delivery' ? 'Pay on Delivery' : 'Pay at Pickup'}
               </button>
             </div>
           </div>
 
           {/* Quantity Stepper */}
-          <div className="flex items-center justify-between py-sm border-y border-light-surface-container">
+          <div className="flex items-center justify-between gap-md py-sm border-y border-light-surface-container">
             <div>
               <span className="font-label text-label-md text-light-on-surface">Quantity</span>
               <p className="font-body text-label-sm text-light-on-surface-variant">
@@ -334,7 +367,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               <button
                 type="button"
                 onClick={() =>
-                  setQty((q) => Math.min(Math.min(product.maxQtyPerOrder, Math.max(1, remainingCount)), q + 1))
+                  setQty((q) =>
+                    Math.min(Math.min(product.maxQtyPerOrder, Math.max(1, remainingCount)), q + 1)
+                  )
                 }
                 aria-label="Increase quantity"
                 className="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low"
@@ -353,7 +388,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               <span className="font-mono tabular-nums">${subtotal.toFixed(2)}</span>
             </div>
             <div className="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
-              <span>Fulfillment fee</span>
+              <span>{fulfillment === 'delivery' ? 'Local delivery fee' : 'Pickup fee'}</span>
               <span className="font-mono tabular-nums">${fee.toFixed(2)}</span>
             </div>
             <div className="flex items-center justify-between pt-sm mt-xs border-t border-light-outline-variant font-headline text-title-lg text-light-on-surface">
@@ -381,7 +416,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               ? 'Currently Unavailable'
               : submitting
                 ? 'Reserving Slot...'
-                : `Reserve Pre-Order · $${total.toFixed(2)}`}
+                : `Reserve ${fulfillment === 'delivery' ? 'Delivery' : 'Pickup'} · $${total.toFixed(2)}`}
           </button>
 
           {confirmedOrder && (
@@ -390,7 +425,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 <MaterialIcon name="check_circle" className="text-[20px] shrink-0 mt-0.5" />
                 <div className="text-body-md">
                   <div className="font-label text-label-md">
-                    Order #{confirmedOrder.id} Reserved
+                    Order #{confirmedOrder.id} Reserved ({confirmedOrder.fulfillmentMethod})
                   </div>
                   <p className="text-label-sm">
                     Awaiting seller confirmation. Stock &amp; capacity held for your window.

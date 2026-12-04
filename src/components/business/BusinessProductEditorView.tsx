@@ -163,7 +163,7 @@ export const BusinessProductEditorView: React.FC<BusinessProductEditorViewProps>
         )}
       </header>
 
-      <main className="flex-1 p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start max-w-[1200px]">
+      <main className="flex-1 w-full p-md sm:p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start max-w-[1200px]">
         {isStaff && (
           <div className="lg:col-span-12 p-md rounded-md bg-light-surface-variant text-light-on-surface font-body text-body-md">
             Staff view is read-only for pricing and catalogue settings. Contact the business owner to modify product limits.
@@ -233,7 +233,7 @@ export const BusinessProductEditorView: React.FC<BusinessProductEditorViewProps>
 
         {/* Right: Product Configuration Form */}
         {selected && (
-          <section className="lg:col-span-7 p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-lg">
+          <section className="lg:col-span-7 p-lg sm:p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-lg">
             {saveMessage && (
               <div className="p-md rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
                 {saveMessage}
@@ -389,7 +389,7 @@ export const BusinessProductEditorView: React.FC<BusinessProductEditorViewProps>
               className="rounded-md border border-light-outline-variant bg-light-surface px-md py-sm font-body text-body-md"
             />
           </label>
-          <div className="grid grid-cols-2 gap-md">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
             <label className="flex flex-col gap-xs">
               <span className="font-label text-label-md text-light-on-surface">Unit Price ($)</span>
               <input

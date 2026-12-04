@@ -148,7 +148,7 @@ export const BusinessInventoryView: React.FC<BusinessInventoryViewProps> = ({
         </div>
       </header>
 
-      <main className="flex-1 p-lg md:p-xl flex flex-col gap-xl max-w-[1200px]">
+      <main className="flex-1 w-full p-md sm:p-lg md:p-xl flex flex-col gap-xl max-w-[1200px]">
         {feedback && (
           <div className="p-md rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md flex items-center justify-between">
             <span>{feedback}</span>
@@ -367,7 +367,7 @@ export const BusinessInventoryView: React.FC<BusinessInventoryViewProps> = ({
               className="rounded-md border border-light-outline-variant bg-light-surface px-md py-sm font-body text-body-md"
             />
           </label>
-          <div className="grid grid-cols-2 gap-md">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
             <label className="flex flex-col gap-xs">
               <span className="font-label text-label-md text-light-on-surface">Category</span>
               <select
@@ -391,7 +391,7 @@ export const BusinessInventoryView: React.FC<BusinessInventoryViewProps> = ({
               />
             </label>
           </div>
-          <div className="grid grid-cols-2 gap-md">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
             <label className="flex flex-col gap-xs">
               <span className="font-label text-label-md text-light-on-surface">On Hand</span>
               <input

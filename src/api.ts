@@ -26,27 +26,95 @@ export interface BootstrapPayload {
   enquiries: CustomEnquiry[];
 }
 
+const AUTH_TOKEN_KEY = 'smartstock_auth_token';
+
+export function getStoredAuthToken(): string | null {
+  try {
+    return window.localStorage.getItem(AUTH_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredAuthToken(token: string | null): void {
+  try {
+    if (token) {
+      window.localStorage.setItem(AUTH_TOKEN_KEY, token);
+    } else {
+      window.localStorage.removeItem(AUTH_TOKEN_KEY);
+    }
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
 async function apiFetch<T>(
   url: string,
   userId: string,
   options: RequestInit = {}
 ): Promise<T> {
+  const token = getStoredAuthToken();
+  const authHeaders: Record<string, string> = token
+    ? { Authorization: `Bearer ${token}` }
+    : { 'x-user-id': userId };
+
   const res = await fetch(url, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
-      'x-user-id': userId,
+      ...authHeaders,
       ...(options.headers || {}),
     },
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error((data as { error?: string }).error || `Request failed (${res.status})`);
+    throw new Error(
+      (data as { message?: string; error?: string }).error ||
+        (data as { message?: string }).message ||
+        `Request failed (${res.status})`
+    );
   }
   return data as T;
 }
 
 export const api = {
+  auth: {
+    register: (payload: {
+      name: string;
+      email: string;
+      password: string;
+      role: 'customer' | 'business_owner';
+    }) =>
+      apiFetch<{ token: string; user: UserSession }>('/api/auth/register', '', {
+        method: 'POST',
+        headers: {},
+        body: JSON.stringify(payload),
+      }),
+
+    login: (payload: { email: string; password: string }) =>
+      apiFetch<{ token: string; user: UserSession }>('/api/auth/login', '', {
+        method: 'POST',
+        headers: {},
+        body: JSON.stringify(payload),
+      }),
+
+    recover: (email: string) =>
+      apiFetch<{ success: boolean; message: string; resetToken?: string }>(
+        '/api/auth/recover',
+        '',
+        {
+          method: 'POST',
+          body: JSON.stringify({ email }),
+        }
+      ),
+
+    resetPassword: (payload: { token: string; newPassword: string }) =>
+      apiFetch<{ success: boolean; message: string }>('/api/auth/reset-password', '', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+  },
+
   bootstrap: (userId: string) => apiFetch<BootstrapPayload>('/api/bootstrap', userId),
 
   createOrder: (

@@ -1,4 +1,6 @@
 import type { SmartStockDB } from '../src/types.ts';
+import type { SmartStockStore } from './repositories/types.ts';
+import { hashPassword } from './utils/crypto.ts';
 
 export const IMAGE_ASSETS = {
   hearthCrumb:
@@ -11,7 +13,8 @@ export const IMAGE_ASSETS = {
     'https://lh3.googleusercontent.com/aida/ALJJyrC5WzWR6eq1S8kcQHKzV4E-nTaanUGPMaZ5Q3TRMpDn4107IqfPwEa0GMCKYiHU-UOpkksa8VuHLx_QHXQbiOq03olviv_Y5_5kbpxCkR0JIBcvYKpUuTw5MNUpr-s82b0daO0ODQDAhhw1c_FByn7FmQ5OFvJWI72O_V7FBerUEok2_utXXuOs5KDe8N1gutC8bpZapbC4h338r7DyjNy6S85tGpistUwq6Plp0kx-52IJfo6ca8Ot3_sH',
 };
 
-export function createSeedData(): SmartStockDB {
+export function createSeedData(): SmartStockStore {
+  const demoPasswordHash = hashPassword('SmartStock123!');
   return {
     users: [
       {
@@ -20,6 +23,7 @@ export function createSeedData(): SmartStockDB {
         initials: 'AL',
         email: 'alex.lin@example.com',
         role: 'customer',
+        passwordHash: demoPasswordHash,
       },
       {
         id: 'usr_biz_1',
@@ -28,6 +32,7 @@ export function createSeedData(): SmartStockDB {
         email: 'clara@hearthcrumb.local',
         role: 'business_owner',
         businessId: 'biz_hearth',
+        passwordHash: demoPasswordHash,
       },
       {
         id: 'usr_staff_1',
@@ -36,6 +41,7 @@ export function createSeedData(): SmartStockDB {
         email: 'jonah@hearthcrumb.local',
         role: 'business_staff',
         businessId: 'biz_hearth',
+        passwordHash: demoPasswordHash,
       },
       {
         id: 'usr_adm_1',
@@ -43,6 +49,7 @@ export function createSeedData(): SmartStockDB {
         initials: 'SP',
         email: 's.patel@smartstock.ops',
         role: 'admin',
+        passwordHash: demoPasswordHash,
       },
     ],
     businesses: [

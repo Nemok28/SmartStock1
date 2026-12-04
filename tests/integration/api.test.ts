@@ -162,6 +162,13 @@ test('auth register, login, recovery, and strict DEMO_AUTH_MODE=false enforcemen
     body: { email: 'taylor@example.com', password: 'NewPassword456!' },
   });
   assert.equal(loginNew.status, 200);
+
+  const seedLogin = await requestApp('POST', '/api/auth/login', {
+    body: { email: 'alex.lin@example.com', password: 'SmartStock123!' },
+  });
+  assert.equal(seedLogin.status, 200);
+  const seedUser = seedLogin.json.user as Record<string, unknown>;
+  assert.equal(seedUser.passwordHash, undefined);
 });
 
 test('RBAC and tenant isolation deny unauthorized actions and record audit events', async () => {

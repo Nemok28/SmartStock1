@@ -12,6 +12,7 @@
 - `server/middlewares/` (`auth.ts`, `rbac.ts`, `rateLimit.ts`, `validate.ts`, `errorHandler.ts`), `server/validators/schemas.ts`
 - `server/services/` (`auth`, `marketplace`, `order`, `orderRelease`, `business`, `inventory`, `admin`), `server/controllers/*`, `server/routes/*`
 - `GET /api/marketplace`, `GET /api/orders`, `PATCH /api/business/profile`, `PATCH /api/business/enquiries/:id`, `GET /api/business/reports`, plus `/api/auth/*` and `/api/v1/*` aliases
+- Frontend direct Login/Register modals (`src/components/AuthModals.tsx`), JWT token persistence (`src/api.ts`), active Pickup/Delivery syncing, and responsive layouts across all views
 - Unit & integration test suite (`tests/unit/`, `tests/integration/`)
 
 ## In Progress

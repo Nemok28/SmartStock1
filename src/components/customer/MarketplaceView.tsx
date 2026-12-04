@@ -8,6 +8,7 @@ interface MarketplaceViewProps {
   products: Product[];
   searchQuery: string;
   fulfillment: FulfillmentMethod;
+  onFulfillmentChange: (method: FulfillmentMethod) => void;
   onSelectBusiness: (businessId: string) => void;
   onSelectProduct: (productId: string) => void;
   onRequestQuote: (business: Business) => void;
@@ -15,9 +16,9 @@ interface MarketplaceViewProps {
 }
 
 const DATE_OPTIONS = [
-  { key: 'today', label: 'Today, Dec 3', shortLabel: 'Today', sub: 'Ready Stock' },
-  { key: 'sat', label: 'Sat, Dec 5', shortLabel: 'Sat, Dec 5', sub: '14 sellers open' },
-  { key: 'sun', label: 'Sun, Dec 6', shortLabel: 'Sun, Dec 6', sub: '9 sellers open' },
+  { key: 'today', label: 'Today, Dec 3', sub: 'Ready Stock' },
+  { key: 'sat', label: 'Sat, Dec 5', sub: '14 sellers open' },
+  { key: 'sun', label: 'Sun, Dec 6', sub: '9 sellers open' },
 ];
 
 const ORDER_TYPE_FILTERS: { key: 'all' | OrderType; label: string }[] = [
@@ -33,6 +34,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
   products,
   searchQuery,
   fulfillment,
+  onFulfillmentChange,
   onSelectBusiness,
   onSelectProduct,
   onRequestQuote,
@@ -87,7 +89,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
         if (!q) return true;
         return `${p.title} ${p.description} ${biz.name}`.toLowerCase().includes(q);
       })
-      .slice(0, 4);
+      .slice(0, 6);
   }, [products, businesses, searchQuery, fulfillment, orderTypeFilter]);
 
   const handleReset = () => {
@@ -97,7 +99,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
   };
 
   return (
-    <main className="flex-1 max-w-[1280px] w-full mx-auto px-lg md:px-xl py-xl flex flex-col gap-xl">
+    <main className="flex-1 max-w-[1280px] w-full mx-auto px-md sm:px-lg md:px-xl py-lg sm:py-xl flex flex-col gap-xl">
       {/* Hero & Target Date Strip */}
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-lg pb-lg border-b border-light-outline-variant">
         <div className="flex flex-col gap-xs max-w-xl">
@@ -105,11 +107,11 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
             Order ahead from local makers
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-            Reserve freshly prepared goods with clear cut-off times, live capacity slots, and reliable pickup windows.
+            Reserve freshly prepared goods with clear cut-off times, live capacity slots, and reliable pickup or local delivery windows.
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-sm shrink-0">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-sm shrink-0 w-full lg:w-auto">
           {DATE_OPTIONS.map((opt) => {
             const active = selectedDate === opt.key;
             return (
@@ -117,7 +119,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 key={opt.key}
                 type="button"
                 onClick={() => setSelectedDate(opt.key)}
-                className={`flex flex-col items-start px-md md:px-lg py-sm rounded-md border text-left transition-colors duration-150 ${
+                className={`flex sm:flex-col items-center sm:items-start justify-between sm:justify-start px-md md:px-lg py-sm rounded-md border text-left transition-colors duration-150 ${
                   active
                     ? 'bg-light-secondary-container border-light-secondary text-light-on-secondary-container'
                     : 'bg-light-surface-container-lowest border-light-outline-variant hover:border-light-primary text-light-on-surface'
@@ -137,59 +139,103 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
         </div>
       </section>
 
-      {/* Order Type Filter Chips */}
-      <section aria-label="Order type filters" className="flex flex-wrap items-center justify-between gap-md">
-        <div className="flex items-center gap-sm overflow-x-auto no-scrollbar pb-xs">
-          {ORDER_TYPE_FILTERS.map((chip) => {
-            const active = orderTypeFilter === chip.key;
-            return (
+      {/* Order Type + Active Fulfillment Filter Bar */}
+      <section aria-label="Order type filters" className="flex flex-col gap-md">
+        <div className="flex flex-wrap items-center justify-between gap-md">
+          <div className="flex items-center gap-sm overflow-x-auto no-scrollbar pb-xs max-w-full">
+            {ORDER_TYPE_FILTERS.map((chip) => {
+              const active = orderTypeFilter === chip.key;
+              return (
+                <button
+                  key={chip.key}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setOrderTypeFilter(chip.key)}
+                  className={`px-md sm:px-lg py-sm rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                    active
+                      ? 'bg-light-primary text-light-on-primary'
+                      : 'bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low'
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-sm">
+            <div className="inline-flex items-center gap-xs rounded-full bg-light-surface-container p-xs border border-light-outline-variant">
               <button
-                key={chip.key}
                 type="button"
-                aria-pressed={active}
-                onClick={() => setOrderTypeFilter(chip.key)}
-                className={`px-lg py-sm rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                  active
-                    ? 'bg-light-primary text-light-on-primary'
-                    : 'bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low'
+                onClick={() => onFulfillmentChange('pickup')}
+                className={`inline-flex items-center gap-xs px-md py-xs rounded-full font-label text-label-sm transition-colors ${
+                  fulfillment === 'pickup'
+                    ? 'bg-light-secondary text-light-on-secondary'
+                    : 'text-light-on-surface-variant hover:text-light-on-surface'
                 }`}
               >
-                {chip.label}
+                <MaterialIcon name="storefront" className="text-[14px]" />
+                <span>Pickup</span>
               </button>
-            );
-          })}
+              <button
+                type="button"
+                onClick={() => onFulfillmentChange('delivery')}
+                className={`inline-flex items-center gap-xs px-md py-xs rounded-full font-label text-label-sm transition-colors ${
+                  fulfillment === 'delivery'
+                    ? 'bg-light-secondary text-light-on-secondary'
+                    : 'text-light-on-surface-variant hover:text-light-on-surface'
+                }`}
+              >
+                <MaterialIcon name="local_shipping" className="text-[14px]" />
+                <span>Delivery</span>
+              </button>
+            </div>
+
+            <span className="font-label text-label-md text-light-on-surface-variant tabular-nums">
+              Showing {filteredBusinesses.length} verified maker{filteredBusinesses.length === 1 ? '' : 's'}
+            </span>
+          </div>
         </div>
-        <span className="font-label text-label-md text-light-on-surface-variant tabular-nums">
-          Showing {filteredBusinesses.length} verified maker{filteredBusinesses.length === 1 ? '' : 's'}
-        </span>
       </section>
 
       {/* Verified Local Makers Grid */}
       <section aria-labelledby="makers-grid-title" className="flex flex-col gap-md">
         <h2 id="makers-grid-title" className="font-headline text-headline-md text-light-on-surface">
-          Verified local makers
+          Verified local makers ({fulfillment === 'delivery' ? 'Local Delivery' : 'Pickup'})
         </h2>
 
         {filteredBusinesses.length === 0 ? (
-          <div className="flex flex-col items-center justify-center text-center p-xl rounded-lg bg-light-surface-container-low border border-light-outline-variant gap-sm">
+          <div className="flex flex-col items-center justify-center text-center p-lg sm:p-xl rounded-lg bg-light-surface-container-low border border-light-outline-variant gap-sm">
             <MaterialIcon name="storefront" className="text-[32px] text-light-outline" />
             <h3 className="font-headline text-title-md text-light-on-surface">No matching makers</h3>
             <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
-              Try clearing your search or switching back to All Offers to see nearby verified sellers.
+              Try clearing your search, switching between Pickup and Delivery, or resetting filters.
             </p>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="mt-xs px-lg py-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container"
-            >
-              Show All Offers
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-sm mt-xs">
+              <button
+                type="button"
+                onClick={() => onFulfillmentChange(fulfillment === 'delivery' ? 'pickup' : 'delivery')}
+                className="px-lg py-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md"
+              >
+                Switch to {fulfillment === 'delivery' ? 'Pickup' : 'Delivery'}
+              </button>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="px-lg py-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container"
+              >
+                Show All Offers
+              </button>
+            </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
             {filteredBusinesses.map((biz) => {
               const firstProd = products.find(
-                (p) => p.businessId === biz.id && p.status === 'published'
+                (p) =>
+                  p.businessId === biz.id &&
+                  p.status === 'published' &&
+                  p.fulfillmentMethods.includes(fulfillment)
               );
               const isPrimaryBtn = biz.id === 'biz_hearth';
 
@@ -222,7 +268,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                     </div>
 
                     <header className="flex items-start justify-between gap-sm">
-                      <div>
+                      <div className="min-w-0">
                         <button
                           type="button"
                           onClick={() => onSelectBusiness(biz.id)}
@@ -246,9 +292,24 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                         {biz.primaryOrderTypeBadge}
                       </span>
                     </header>
+
+                    <div className="flex flex-wrap items-center gap-xs">
+                      {biz.fulfillmentMethods.includes('pickup') && (
+                        <span className="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                          <MaterialIcon name="storefront" className="text-[14px]" />
+                          Pickup
+                        </span>
+                      )}
+                      {biz.fulfillmentMethods.includes('delivery') && (
+                        <span className="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                          <MaterialIcon name="local_shipping" className="text-[14px]" />
+                          Local Delivery
+                        </span>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-sm pt-sm border-t border-light-surface-container">
+                  <div className="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-light-surface-container">
                     <span className="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
                       {biz.cutoffSummary}
                     </span>
@@ -281,12 +342,12 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
 
       {/* Weekend Pre-Order Drops */}
       <section aria-labelledby="weekend-drops" className="flex flex-col gap-md">
-        <div className="flex items-baseline justify-between gap-md">
+        <div className="flex flex-wrap items-baseline justify-between gap-md">
           <h2 id="weekend-drops" className="font-headline text-headline-md text-light-on-surface">
             Weekend pre-order drops
           </h2>
           <span className="font-label text-label-md text-light-on-surface-variant">
-            Sat, Dec 5 · Pickup &amp; Delivery
+            Sat, Dec 5 · Active filter: {fulfillment === 'delivery' ? 'Local Delivery' : 'Pickup'}
           </span>
         </div>
 
@@ -304,9 +365,9 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 key={prod.id}
                 type="button"
                 onClick={() => onSelectProduct(prod.id)}
-                className="text-left flex items-center gap-md p-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(27,28,25,0.04)] hover:border-light-primary transition-colors duration-150"
+                className="text-left flex flex-col sm:flex-row sm:items-center gap-md p-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_2px_8px_rgba(27,28,25,0.04)] hover:border-light-primary transition-colors duration-150"
               >
-                <div className="w-24 h-24 rounded-md overflow-hidden shrink-0 bg-light-surface-container">
+                <div className="w-full sm:w-24 h-40 sm:h-24 rounded-md overflow-hidden shrink-0 bg-light-surface-container">
                   <ResilientImage
                     src={prod.imageUrl}
                     alt={prod.title}
@@ -316,17 +377,17 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 </div>
                 <div className="flex-1 min-w-0 flex flex-col gap-xs">
                   <div className="flex items-start justify-between gap-sm">
-                    <h3 className="font-headline text-title-lg text-light-on-surface truncate">
+                    <h3 className="font-headline text-title-lg text-light-on-surface">
                       {prod.title}
                     </h3>
                     <span className="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">
                       ${prod.price.toFixed(2)}
                     </span>
                   </div>
-                  <p className="font-body text-body-md text-light-on-surface-variant truncate">
+                  <p className="font-body text-body-md text-light-on-surface-variant">
                     {biz?.name} · Max {prod.maxQtyPerOrder} per order
                   </p>
-                  <div className="flex items-center justify-between gap-sm pt-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-sm pt-xs">
                     <span
                       className={`font-label text-label-md tabular-nums ${
                         prod.orderType === 'ready-stock'
@@ -336,8 +397,12 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                     >
                       {prod.orderType === 'ready-stock' ? 'Ready Stock' : 'Pre-Order'} · {availText}
                     </span>
-                    <span className="font-mono text-label-md text-light-on-surface-variant tabular-nums">
-                      {firstSlot ? `${firstSlot.dateLabel.split(',')[0]} ${firstSlot.timeWindow}` : prod.cutoffRule}
+                    <span className="font-mono text-label-sm sm:text-label-md text-light-on-surface-variant tabular-nums">
+                      {fulfillment === 'delivery'
+                        ? `Delivery +$${prod.deliveryFee.toFixed(2)}`
+                        : firstSlot
+                          ? `${firstSlot.dateLabel.split(',')[0]} ${firstSlot.timeWindow}`
+                          : prod.cutoffRule}
                     </span>
                   </div>
                 </div>

@@ -7,6 +7,7 @@ export type CustomerRoute = 'discover' | 'seller' | 'product' | 'orders' | 'acco
 interface CustomerShellProps {
   session: UserSession;
   users: UserSession[];
+  isAuthenticated: boolean;
   activeRoute: CustomerRoute;
   searchQuery: string;
   onSearchChange: (q: string) => void;
@@ -17,6 +18,9 @@ interface CustomerShellProps {
   onNavigate: (route: CustomerRoute) => void;
   onSwitchUser: (userId: string) => void;
   onOpenApplyModal: () => void;
+  onOpenLogin: () => void;
+  onOpenRegister: () => void;
+  onLogout: () => void;
   notifications: NotificationItem[];
   onMarkNotificationsRead: () => void;
   activeOrderCount: number;
@@ -26,6 +30,7 @@ interface CustomerShellProps {
 export const CustomerShell: React.FC<CustomerShellProps> = ({
   session,
   users,
+  isAuthenticated,
   activeRoute,
   searchQuery,
   onSearchChange,
@@ -36,6 +41,9 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
   onNavigate,
   onSwitchUser,
   onOpenApplyModal,
+  onOpenLogin,
+  onOpenRegister,
+  onLogout,
   notifications,
   onMarkNotificationsRead,
   activeOrderCount,
@@ -47,27 +55,29 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface pb-20 md:pb-0">
       <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-[1280px] mx-auto px-lg md:px-xl py-md flex items-center justify-between gap-md md:gap-lg">
-          <div className="flex items-center gap-md md:gap-lg min-w-0">
+        <div className="max-w-[1280px] mx-auto px-md sm:px-lg md:px-xl py-sm sm:py-md flex items-center justify-between gap-sm md:gap-lg">
+          <div className="flex items-center gap-sm md:gap-lg min-w-0">
             <button
               type="button"
               onClick={() => onNavigate('discover')}
-              className="flex items-center gap-sm text-left whitespace-nowrap shrink-0"
+              className="flex items-center gap-xs sm:gap-sm text-left whitespace-nowrap shrink-0"
             >
-              <div className="w-9 h-9 rounded-full bg-light-primary flex items-center justify-center text-light-on-primary">
-                <MaterialIcon name="inventory_2" className="text-[20px]" filled />
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-light-primary flex items-center justify-center text-light-on-primary">
+                <MaterialIcon name="inventory_2" className="text-[18px] sm:text-[20px]" filled />
               </div>
-              <span className="font-headline text-title-lg text-light-on-surface">SmartStock</span>
+              <span className="font-headline text-title-md sm:text-title-lg text-light-on-surface">
+                SmartStock
+              </span>
             </button>
 
             <button
               type="button"
               onClick={onOpenLocationModal}
-              className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary transition-colors duration-150 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-xs px-sm sm:px-md py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary transition-colors duration-150 min-w-0 max-w-[140px] sm:max-w-none"
             >
-              <MaterialIcon name="location_on" className="text-[16px] text-light-primary" />
-              <span className="font-label text-label-md">{locationLabel}</span>
-              <MaterialIcon name="expand_more" className="text-[16px]" />
+              <MaterialIcon name="location_on" className="text-[16px] text-light-primary shrink-0" />
+              <span className="font-label text-label-sm sm:text-label-md truncate">{locationLabel}</span>
+              <MaterialIcon name="expand_more" className="text-[16px] shrink-0" />
             </button>
           </div>
 
@@ -75,7 +85,7 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
             <form
               role="search"
               onSubmit={(e) => e.preventDefault()}
-              className="hidden md:flex items-center gap-sm flex-1 max-w-md px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary"
+              className="hidden lg:flex items-center gap-sm flex-1 max-w-md px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary"
             >
               <MaterialIcon name="search" className="text-[20px] text-light-on-surface-variant" />
               <input
@@ -99,9 +109,10 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
             </form>
           )}
 
-          <nav aria-label="Customer links" className="flex items-center gap-sm md:gap-md shrink-0">
+          <nav aria-label="Customer links" className="flex items-center gap-xs sm:gap-sm shrink-0">
+            {/* Active Pickup / Delivery Switcher (Desktop/Tablet) */}
             <div
-              className="hidden sm:inline-flex items-center p-xs rounded-full bg-light-surface-container border border-light-outline-variant"
+              className="hidden md:inline-flex items-center p-xs rounded-full bg-light-surface-container border border-light-outline-variant"
               role="group"
               aria-label="Fulfillment method"
             >
@@ -109,25 +120,27 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
                 type="button"
                 onClick={() => onFulfillmentChange('pickup')}
                 aria-pressed={fulfillment === 'pickup'}
-                className={`px-md py-xs rounded-full font-label text-label-md transition-colors whitespace-nowrap ${
+                className={`inline-flex items-center gap-xs px-md py-xs rounded-full font-label text-label-md transition-colors whitespace-nowrap ${
                   fulfillment === 'pickup'
-                    ? 'bg-light-surface-container-lowest text-light-on-surface shadow-sm'
+                    ? 'bg-light-primary text-light-on-primary shadow-sm'
                     : 'text-light-on-surface-variant hover:text-light-on-surface'
                 }`}
               >
-                Pickup
+                <MaterialIcon name="storefront" className="text-[16px]" />
+                <span>Pickup</span>
               </button>
               <button
                 type="button"
                 onClick={() => onFulfillmentChange('delivery')}
                 aria-pressed={fulfillment === 'delivery'}
-                className={`px-md py-xs rounded-full font-label text-label-md transition-colors whitespace-nowrap ${
+                className={`inline-flex items-center gap-xs px-md py-xs rounded-full font-label text-label-md transition-colors whitespace-nowrap ${
                   fulfillment === 'delivery'
-                    ? 'bg-light-surface-container-lowest text-light-on-surface shadow-sm'
+                    ? 'bg-light-primary text-light-on-primary shadow-sm'
                     : 'text-light-on-surface-variant hover:text-light-on-surface'
                 }`}
               >
-                Delivery
+                <MaterialIcon name="local_shipping" className="text-[16px]" />
+                <span>Delivery</span>
               </button>
             </div>
 
@@ -149,6 +162,35 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
               )}
             </button>
 
+            {/* Separate Direct Login & Register Options */}
+            {!isAuthenticated ? (
+              <div className="flex items-center gap-xs">
+                <button
+                  type="button"
+                  onClick={onOpenLogin}
+                  className="px-sm sm:px-md py-xs sm:py-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-sm sm:text-label-md whitespace-nowrap transition-colors"
+                >
+                  Log in
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenRegister}
+                  className="px-sm sm:px-md py-xs sm:py-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm sm:text-label-md whitespace-nowrap transition-colors"
+                >
+                  Register
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={onLogout}
+                className="hidden sm:inline-flex items-center gap-xs px-md py-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-error hover:text-light-error font-label text-label-md whitespace-nowrap transition-colors"
+              >
+                <MaterialIcon name="logout" className="text-[16px]" />
+                <span>Log out</span>
+              </button>
+            )}
+
             <div className="relative">
               <button
                 type="button"
@@ -160,7 +202,7 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
                 <span className="w-7 h-7 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center text-label-md">
                   {session.initials}
                 </span>
-                <span className="hidden sm:inline">Workspace</span>
+                <span className="hidden xl:inline">Workspace</span>
                 <MaterialIcon name="expand_more" className="text-[16px]" />
                 {unreadCount > 0 && (
                   <span className="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true" />
@@ -168,19 +210,62 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 mt-sm w-72 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-md flex flex-col gap-sm z-50">
-                  <div className="px-sm py-xs border-b border-light-surface-container">
-                    <div className="font-headline text-title-md text-light-on-surface">
-                      {session.name}
+                <div className="absolute right-0 mt-sm w-[calc(100vw-2rem)] sm:w-80 max-w-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-md flex flex-col gap-sm z-50">
+                  <div className="px-sm py-xs border-b border-light-surface-container flex items-start justify-between gap-sm">
+                    <div className="min-w-0">
+                      <div className="font-headline text-title-md text-light-on-surface truncate">
+                        {session.name}
+                      </div>
+                      <div className="font-body text-label-sm text-light-on-surface-variant truncate">
+                        {session.email}
+                      </div>
                     </div>
-                    <div className="font-body text-label-sm text-light-on-surface-variant">
-                      {session.email}
-                    </div>
+                    <span className="px-sm py-xs rounded-full bg-light-surface-container font-label text-label-sm text-light-on-surface-variant shrink-0">
+                      {isAuthenticated ? 'Signed in' : 'Demo'}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-xs">
+                    {!isAuthenticated ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMenuOpen(false);
+                            onOpenLogin();
+                          }}
+                          className="py-xs px-sm rounded-md border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-light-primary text-center"
+                        >
+                          Log in
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMenuOpen(false);
+                            onOpenRegister();
+                          }}
+                          className="py-xs px-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container text-center"
+                        >
+                          Register
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          onLogout();
+                        }}
+                        className="col-span-2 py-xs px-sm rounded-md border border-light-error/40 text-light-error font-label text-label-md hover:bg-light-error-container/30 text-center"
+                      >
+                        Log out ({session.name})
+                      </button>
+                    )}
                   </div>
 
                   <div className="flex flex-col gap-xs">
                     <span className="px-sm font-label text-label-sm text-light-outline">
-                      Switch Role / Portal
+                      Switch Demo Role / Portal
                     </span>
                     {users.map((u) => {
                       const active = u.id === session.id;
@@ -206,16 +291,16 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
                               : 'hover:bg-light-surface-container-low text-light-on-surface-variant'
                           }`}
                         >
-                          <div>
-                            <div className="font-label text-label-md text-light-on-surface">
+                          <div className="min-w-0">
+                            <div className="font-label text-label-md text-light-on-surface truncate">
                               {u.name}
                             </div>
-                            <div className="font-body text-label-sm text-light-on-surface-variant">
+                            <div className="font-body text-label-sm text-light-on-surface-variant truncate">
                               {roleLabel}
                             </div>
                           </div>
                           {active && (
-                            <MaterialIcon name="check" className="text-[18px] text-light-primary" />
+                            <MaterialIcon name="check" className="text-[18px] text-light-primary shrink-0" />
                           )}
                         </button>
                       );
@@ -260,15 +345,15 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
           </nav>
         </div>
 
-        {/* Mobile Searchbar when on Discover */}
-        {activeRoute === 'discover' && (
-          <div className="md:hidden px-lg pb-md">
+        {/* Mobile Search & Active Pickup/Delivery Bar */}
+        <div className="lg:hidden px-md sm:px-lg pb-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-sm">
+          {activeRoute === 'discover' && (
             <form
               role="search"
               onSubmit={(e) => e.preventDefault()}
-              className="flex items-center gap-sm w-full px-lg py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary"
+              className="flex items-center gap-sm flex-1 px-md py-xs sm:py-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary"
             >
-              <MaterialIcon name="search" className="text-[20px] text-light-on-surface-variant" />
+              <MaterialIcon name="search" className="text-[20px] text-light-on-surface-variant shrink-0" />
               <input
                 type="search"
                 value={searchQuery}
@@ -277,9 +362,52 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
                 placeholder="Search sourdough, meal kits, gifts..."
                 className="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:ring-0"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange('')}
+                  aria-label="Clear search"
+                  className="text-light-outline hover:text-light-on-surface"
+                >
+                  <MaterialIcon name="close" className="text-[16px]" />
+                </button>
+              )}
             </form>
+          )}
+
+          <div
+            className="md:hidden grid grid-cols-2 p-xs rounded-full bg-light-surface-container border border-light-outline-variant shrink-0"
+            role="group"
+            aria-label="Mobile fulfillment method"
+          >
+            <button
+              type="button"
+              onClick={() => onFulfillmentChange('pickup')}
+              aria-pressed={fulfillment === 'pickup'}
+              className={`inline-flex items-center justify-center gap-xs px-md py-xs rounded-full font-label text-label-md transition-colors ${
+                fulfillment === 'pickup'
+                  ? 'bg-light-primary text-light-on-primary shadow-sm'
+                  : 'text-light-on-surface-variant'
+              }`}
+            >
+              <MaterialIcon name="storefront" className="text-[16px]" />
+              <span>Pickup</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onFulfillmentChange('delivery')}
+              aria-pressed={fulfillment === 'delivery'}
+              className={`inline-flex items-center justify-center gap-xs px-md py-xs rounded-full font-label text-label-md transition-colors ${
+                fulfillment === 'delivery'
+                  ? 'bg-light-primary text-light-on-primary shadow-sm'
+                  : 'text-light-on-surface-variant'
+              }`}
+            >
+              <MaterialIcon name="local_shipping" className="text-[16px]" />
+              <span>Delivery</span>
+            </button>
           </div>
-        )}
+        </div>
       </header>
 
       <div className="flex-1 flex flex-col">{children}</div>
@@ -291,7 +419,21 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
             <span aria-hidden="true">·</span>
             <span>Demand-connected local marketplace</span>
           </div>
-          <div className="flex items-center gap-lg">
+          <div className="flex flex-wrap items-center gap-lg">
+            <button
+              type="button"
+              onClick={onOpenLogin}
+              className="hover:text-light-on-surface font-label"
+            >
+              Log in
+            </button>
+            <button
+              type="button"
+              onClick={onOpenRegister}
+              className="hover:text-light-on-surface font-label"
+            >
+              Register
+            </button>
             <button
               type="button"
               onClick={onOpenApplyModal}
@@ -317,7 +459,7 @@ export const CustomerShell: React.FC<CustomerShellProps> = ({
         </div>
       </footer>
 
-      {/* Mobile Bottom Navigation Bar matching Stitch Marketplace_Home.html */}
+      {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Primary mobile navigation"
         className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-light-surface-container-lowest border-t border-light-outline-variant px-md py-sm"

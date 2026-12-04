@@ -125,7 +125,7 @@ export const CustomerOrdersView: React.FC<CustomerOrdersViewProps> = ({
   };
 
   return (
-    <main className="flex-1 max-w-[1280px] w-full mx-auto px-lg md:px-xl py-xl flex flex-col gap-xl">
+    <main className="flex-1 max-w-[1280px] w-full mx-auto px-md sm:px-lg md:px-xl py-lg sm:py-xl flex flex-col gap-xl">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-md pb-lg border-b border-light-outline-variant">
         <div>
           <h1 className="font-headline text-headline-lg text-light-on-surface">My Orders</h1>
@@ -203,7 +203,7 @@ export const CustomerOrdersView: React.FC<CustomerOrdersViewProps> = ({
                       : 'border-light-outline-variant hover:border-light-outline'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-md">
+                  <div className="flex flex-wrap items-start justify-between gap-md">
                     <div>
                       <div className="flex flex-wrap items-center gap-sm">
                         <span className="font-mono text-mono-md text-light-on-surface tabular-nums">
@@ -308,7 +308,7 @@ export const CustomerOrdersView: React.FC<CustomerOrdersViewProps> = ({
                   )}
 
                   {!isChangeReq && (
-                    <div className="flex items-center justify-between gap-sm pt-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-sm pt-xs">
                       <span className="font-body text-label-sm text-light-on-surface-variant">
                         {order.cancellationNote}
                       </span>
@@ -332,7 +332,7 @@ export const CustomerOrdersView: React.FC<CustomerOrdersViewProps> = ({
 
           {/* Right: Order Receipt & Support Summary */}
           {selectedOrder && (
-            <aside className="lg:col-span-5 p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-md">
+            <aside className="lg:col-span-5 p-lg sm:p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-md">
               <h2 className="font-headline text-title-lg text-light-on-surface">
                 Order #{selectedOrder.id} Receipt
               </h2>

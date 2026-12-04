@@ -13,22 +13,30 @@ export type AdminTab =
 interface AdminShellProps {
   session: UserSession;
   users: UserSession[];
+  isAuthenticated: boolean;
   businesses: Business[];
   supportCases: SupportCase[];
   activeTab: AdminTab;
   onSelectTab: (tab: AdminTab) => void;
   onSwitchUser: (userId: string) => void;
+  onOpenLogin: () => void;
+  onOpenRegister: () => void;
+  onLogout: () => void;
   children: React.ReactNode;
 }
 
 export const AdminShell: React.FC<AdminShellProps> = ({
   session,
   users,
+  isAuthenticated,
   businesses,
   supportCases,
   activeTab,
   onSelectTab,
   onSwitchUser,
+  onOpenLogin,
+  onOpenRegister,
+  onLogout,
   children,
 }) => {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -122,6 +130,45 @@ export const AdminShell: React.FC<AdminShellProps> = ({
       <div className="flex flex-col gap-md">
         <div className="font-label text-label-sm text-light-on-surface-variant">
           All sensitive actions are recorded in the append-only audit log.
+        </div>
+
+        <div className="pt-sm border-t border-light-outline-variant flex flex-col gap-xs">
+          <span className="font-label text-label-sm text-light-outline">Account</span>
+          {!isAuthenticated ? (
+            <div className="grid grid-cols-2 gap-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  onOpenLogin();
+                }}
+                className="px-sm py-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-secondary font-label text-label-sm text-center"
+              >
+                Log in
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  onOpenRegister();
+                }}
+                className="px-sm py-xs rounded-md bg-light-secondary text-light-on-secondary font-label text-label-sm text-center"
+              >
+                Register
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                onLogout();
+              }}
+              className="px-sm py-xs rounded-md border border-light-error/40 text-light-error hover:bg-light-error-container/30 font-label text-label-sm text-center"
+            >
+              Log out ({session.name})
+            </button>
+          )}
         </div>
 
         <div className="pt-sm border-t border-light-outline-variant flex flex-col gap-xs">

@@ -5,40 +5,76 @@ import { MaterialIcon } from '../MaterialIcon.tsx';
 interface CustomerAccountViewProps {
   session: UserSession;
   users: UserSession[];
+  isAuthenticated: boolean;
   notifications: NotificationItem[];
   enquiries: CustomEnquiry[];
   onSwitchUser: (userId: string) => void;
   onOpenApplyModal: () => void;
+  onOpenLogin: () => void;
+  onOpenRegister: () => void;
+  onLogout: () => void;
   onMarkRead: () => void;
 }
 
 export const CustomerAccountView: React.FC<CustomerAccountViewProps> = ({
   session,
   users,
+  isAuthenticated,
   notifications,
   enquiries,
   onSwitchUser,
   onOpenApplyModal,
+  onOpenLogin,
+  onOpenRegister,
+  onLogout,
   onMarkRead,
 }) => {
   return (
-    <main className="flex-1 max-w-[1280px] w-full mx-auto px-lg md:px-xl py-xl flex flex-col gap-xl">
+    <main className="flex-1 max-w-[1280px] w-full mx-auto px-md sm:px-lg md:px-xl py-lg sm:py-xl flex flex-col gap-xl">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-md pb-lg border-b border-light-outline-variant">
         <div>
-          <h1 className="font-headline text-headline-lg text-light-on-surface">
+          <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">
             Account &amp; Notifications
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Manage order updates, custom quote requests, or switch workspace portals
+            Manage order updates, sign in or register an account, or switch workspace portals
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onOpenApplyModal}
-          className="px-lg py-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md self-start md:self-auto"
-        >
-          Apply as a Local Seller
-        </button>
+        <div className="flex flex-wrap items-center gap-sm">
+          {!isAuthenticated ? (
+            <>
+              <button
+                type="button"
+                onClick={onOpenLogin}
+                className="px-lg py-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md"
+              >
+                Log in
+              </button>
+              <button
+                type="button"
+                onClick={onOpenRegister}
+                className="px-lg py-sm rounded-full bg-light-secondary text-light-on-secondary hover:opacity-90 font-label text-label-md"
+              >
+                Register
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={onLogout}
+              className="px-lg py-sm rounded-full border border-light-error/40 text-light-error hover:bg-light-error-container/30 font-label text-label-md"
+            >
+              Log out
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onOpenApplyModal}
+            className="px-lg py-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md"
+          >
+            Apply as a Local Seller
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
@@ -66,7 +102,7 @@ export const CustomerAccountView: React.FC<CustomerAccountViewProps> = ({
                 {notifications.map((n) => (
                   <div
                     key={n.id}
-                    className={`p-lg flex items-start justify-between gap-md ${
+                    className={`p-lg flex flex-col sm:flex-row sm:items-start justify-between gap-sm sm:gap-md ${
                       !n.read ? 'bg-light-surface-variant/30' : ''
                     }`}
                   >
@@ -100,7 +136,7 @@ export const CustomerAccountView: React.FC<CustomerAccountViewProps> = ({
             ) : (
               <div className="divide-y divide-light-surface-container">
                 {enquiries.map((e) => (
-                  <div key={e.id} className="p-lg flex items-start justify-between gap-md">
+                  <div key={e.id} className="p-lg flex flex-col sm:flex-row sm:items-start justify-between gap-sm sm:gap-md">
                     <div>
                       <div className="flex items-center gap-sm">
                         <span className="font-mono text-mono-md tabular-nums">#{e.id}</span>
@@ -126,7 +162,7 @@ export const CustomerAccountView: React.FC<CustomerAccountViewProps> = ({
         </div>
 
         {/* Role & Portal Switcher */}
-        <aside className="lg:col-span-5 p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-md">
+        <aside className="lg:col-span-5 p-lg sm:p-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-md">
           <h2 className="font-headline text-title-lg text-light-on-surface">
             Switch Workspace Portal
           </h2>

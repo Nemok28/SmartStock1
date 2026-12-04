@@ -2,6 +2,8 @@
 
 ## [2026-12-04]
 ### Added
+- Separate direct `Log in` and `Register` modals (`src/components/AuthModals.tsx`) and buttons across Customer, Business, and Admin portals, wired to JWT endpoints with `localStorage` session persistence and seeded demo login support (`SmartStock123!`).
+- Active Pickup & Delivery toggling across mobile/desktop headers, Marketplace, Seller Profile, and Product Detail configurator.
 - Created persistent `/docs` context system (`CONTEXT.md`, `MEMORY.md`, `REQUIREMENTS.md`, `ARCHITECTURE.md`, `API_CONTRACT.md`, `DATABASE.md`, `DECISIONS.md`, `BUSINESS_RULES.md`, `SECURITY.md`, `ERROR_HANDLING.md`, `VALIDATION.md`, `TESTING.md`, `DEPLOYMENT.md`, `CHANGELOG.md`, `TODO.md`).
 - Modular backend architecture under `server/` (`config`, `constants`, `models`, `repositories`, `middlewares`, `validators`, `services`, `controllers`, `routes`, `utils`).
 - JWT authentication (`/api/auth/*`), `scrypt` password hashing, rate limiting, security headers, and centralized error handling.

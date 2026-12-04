@@ -165,7 +165,7 @@ export const BusinessOperationsView: React.FC<BusinessOperationsViewProps> = ({
         </div>
       </header>
 
-      <main className="flex-1 p-lg md:p-xl flex flex-col gap-xl max-w-[1200px]">
+      <main className="flex-1 w-full p-md sm:p-lg md:p-xl flex flex-col gap-xl max-w-[1200px]">
         {toast && (
           <div className="p-md rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md flex items-center justify-between">
             <span>{toast}</span>
@@ -176,7 +176,7 @@ export const BusinessOperationsView: React.FC<BusinessOperationsViewProps> = ({
         )}
 
         {/* Top 4 Operational Metrics */}
-        <section className="grid grid-cols-2 lg:grid-cols-4 gap-md">
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
           <div className="p-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-xs">
             <span className="font-label text-label-md text-light-on-surface-variant">
               Confirmed Orders Due
